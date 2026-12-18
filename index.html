@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Макет | Кухни на заказ в Твери | ОРАНЖ Мебель</title>
   <meta name="description" content="Современные и классические кухни ОРАНЖ Мебель в Твери. Посмотрите проекты, получите каталог или обсудите расчёт кухни с дизайнером.">
-  <link rel="stylesheet" href="kitchens.css?v=benzin">
-  <script src="kitchens.js" defer></script>
+  <link rel="stylesheet" href="kitchens.css?v=showcase1">
+  <script src="kitchens.js?v=showcase1" defer></script>
+  <script src="preferences.js?v=1" defer></script>
 </head>
 <body id="top">
   <button class="skip">К содержимому</button>
@@ -16,18 +17,18 @@
       <a class="brand" href="#top" aria-label="ОРАНЖ Мебель, главная">
         <img src="assets/logo.png" width="922" height="300" alt="Оранж Мебель">
       </a>
-      <div class="crumb" hidden><a href="#projects">Проекты</a> / <span></span></div>
+      <div class="crumb" hidden><a href="#projects">Наши работы</a> / <span></span></div>
       <nav id="menu" aria-label="Главное меню">
         <details id="products">
           <summary>Продукция</summary>
           <div class="submenu">
-            <a href="#modern">Современные кухни</a>
-            <a href="#classic">Классические кухни</a>
-            <a href="#guide">Как выбрать кухню</a>
+            <a href="#modern"><img src="assets/photo-c56d4aee07aa.webp" alt="">Современные кухни</a>
+            <a href="#classic"><img src="assets/photo-81fe72b407ef.webp" alt="">Классические кухни</a>
+            <a href="#guide">Как выбрать кухню <span aria-hidden="true">↗</span></a>
             <button data-lead="catalog">Получить каталог <span aria-hidden="true">↗</span></button>
           </div>
         </details>
-        <a href="#projects">Проекты</a>
+        <a href="#projects">Наши работы</a>
         <a href="#founder">О компании</a>
         <a href="#articles">Статьи</a>
         <a href="#contact">Контакты</a>
@@ -47,11 +48,18 @@
     <section class="hero" aria-label="Кухни ОРАНЖ Мебель">
       <video muted playsinline loop preload="metadata" poster="assets/photo-51b75e516251.webp" src="kitchens-six.mp4" aria-hidden="true"></video>
       <div class="wrap intro">
-        <h1>Кухни на заказ<br>в&nbsp;Твери</h1>
-        <div class="actions">
-          <button class="primary" data-lead="estimate">Рассчитать кухню <span aria-hidden="true">↗</span></button>
-          <button class="secondary" data-lead="catalog"><i class="book" aria-hidden="true"></i>Получить каталог</button>
+        <div class="intro-copy">
+          <h1>Кухни на заказ<br>в&nbsp;Твери</h1>
+          <div class="actions">
+            <button class="primary" data-lead="estimate">Рассчитать кухню <span aria-hidden="true">↗</span></button>
+            <button class="secondary" data-lead="catalog"><i class="book" aria-hidden="true"></i>Получить каталог</button>
+          </div>
         </div>
+        <a class="showcase" href="#kitchen/island">
+          <span class="showcase-photos"></span>
+          <span class="showcase-label"><span>Избранные кухни</span><span class="sequence" aria-hidden="true"></span></span>
+          <span class="showcase-title"></span>
+        </a>
       </div>
       <div class="wrap film">
         <button class="round" id="play" aria-label="Запустить видео"><i aria-hidden="true"></i></button>
@@ -66,11 +74,11 @@
     </section>
     <section class="wrap projects" id="projects" aria-labelledby="projects-title">
       <div class="section-bar">
-        <h2 id="projects-title">Проекты кухонь</h2>
+        <h2 id="projects-title">Наши работы</h2>
         <div class="filters" aria-label="Стиль кухни">
           <a href="#projects">Все</a>
-          <a href="#modern">Современные</a>
-          <a href="#classic">Классические</a>
+          <a href="#projects/modern">Современные</a>
+          <a href="#projects/classic">Классические</a>
         </div>
       </div>
       <div class="grid"></div>
@@ -83,11 +91,9 @@
           <h2>Спецпредложение<br>месяца</h2>
           <button class="primary" data-lead="offer">Узнать условия <span aria-hidden="true">↗</span></button>
         </div>
-        <div class="countdown" data-until="2027-01-01T00:00:00+03:00" hidden>
-          <p>До конца предложения</p>
+        <div class="countdown" hidden>
+          <p>До конца вашего предложения</p>
           <div role="timer" aria-live="off">
-            <div><b></b><span>дней</span></div>
-            <div><b></b><span>часов</span></div>
             <div><b></b><span>минут</span></div>
             <div><b></b><span>секунд</span></div>
           </div>
@@ -129,7 +135,7 @@
   </main>
   <main id="project" tabindex="-1" hidden>
     <div class="wrap">
-      <a id="back" href="#projects">← Все проекты</a>
+      <a id="back" href="#projects">← Наши работы</a>
       <div class="presentation">
         <div>
           <div class="stage">
@@ -171,18 +177,39 @@
       <label>Приложить план или фотографии<input name="attachments" type="file" multiple accept="image/*,.pdf"></label>
       <label class="quiz-consent"><input type="checkbox" required> Согласен на обработку указанных данных для консультации</label>
       <button class="primary">Запросить дизайн-проект</button>
-      <small>Демонстрационная форма. Контакты и файлы остаются на устройстве.</small>
+      <small>Макет. Данные остаются на устройстве. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></small>
     </form>
     <div class="quiz-controls"><button id="previous" class="text"></button><button id="advance" class="primary">Далее</button></div>
   </dialog>
   <footer id="contact">
-    <div class="wrap">
-      <h2>Контакты</h2>
-      <a href="https://vk.ru/orangmebel" target="_blank" rel="noopener">Написать во ВКонтакте ↗</a>
-      <button data-lead="estimate">Заказать консультацию ↗</button>
-      <button data-lead="offer">Спецпредложение месяца ↗</button>
+    <div class="wrap contact-row">
+      <div>
+        <h2>Контакты</h2>
+        <a class="phone" href="tel:+79201840044">+7 (920) 184-00-44</a>
+        <a href="https://yandex.ru/maps/org/119756005889/" target="_blank" rel="noopener">Тверь, ул. Псковская, 7 ↗</a>
+      </div>
+      <div class="social">
+        <a href="https://vk.com/orangmebel" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h4c.4 5.1 2.5 7.4 4.3 7.9V5H13v4.6c1.9-.2 3.9-2.3 4.5-4.6h3.9a10 10 0 0 1-4.6 6.6c2.2 1 4.2 3.1 5.4 6.9h-4.3c-.8-2.4-2.7-4.6-4.9-4.9v4.9C5.9 18.9 1.7 14.3 1 5Z"/></svg>ВКонтакте
+        </a>
+        <a href="https://t.me/orangemebeltver" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.6 20.7 3c1.1-.4 1.7.1 1.5 1.4l-3 15.4c-.2 1.3-1 1.5-2 .9l-6.1-4.5c-.8-.6-.9-1.1-.1-1.9l7-6.7c.5-.6.1-.8-.6-.4l-9.8 6.2c-.6.4-1.3.4-2.1.2L2 12.4c-1.2-.4-1.2-1.3 0-1.8Z"/></svg>Telegram
+        </a>
+        <button data-lead="estimate" data-contact="MAX" aria-label="Запросить консультацию в MAX">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1-5.6 19.4c-1.5.8-3.7 1.3-4.5.5-.9-.9-.5-3.1-.3-5.3C.8 8.7 4.8 1.5 12 1.5Zm.1 4.9c-3.6 0-5.9 2.9-5.9 6.4 0 1.7.4 3.6 1.1 4.7l1.6-1a5.7 5.7 0 1 0 3.2-10.1Z"/></svg>MAX
+        </button>
+      </div>
+      <div class="contact-actions">
+        <button data-lead="estimate">Заказать консультацию ↗</button>
+        <button data-lead="offer">Спецпредложение месяца ↗</button>
+      </div>
     </div>
-    <div class="wrap baseline"><span>ОРАНЖ Мебель, Тверь</span><a href="#top">Наверх ↑</a></div>
+    <div class="wrap baseline">
+      <span>ОРАНЖ Мебель, Тверь</span>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <button data-cookies>Настройки cookie</button>
+      <a href="#top">Наверх ↑</a>
+    </div>
   </footer>
   <dialog id="finish" aria-labelledby="finish-title">
     <button class="close" aria-label="Закрыть"></button>
@@ -204,9 +231,10 @@
     <button class="close" aria-label="Закрыть"></button>
     <h2 id="lead-title" tabindex="-1" autofocus></h2>
     <p id="explain"></p>
+    <p id="offer-clock" role="timer" hidden></p>
     <form method="dialog">
       <div class="pair">
-        <label>Имя<input name="name" placeholder="Как к вам обращаться" autocomplete="given-name" required pattern=".*\S.*"></label>
+        <label>Имя<input name="name" placeholder="Ваше имя" autocomplete="given-name" required pattern=".*\S.*"></label>
         <label>Телефон<input name="tel" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
       </div>
       <fieldset id="channel">
@@ -235,7 +263,7 @@
         <div class="files" aria-live="polite"></div>
       </fieldset>
       <button class="primary" type="submit"></button>
-      <small>Макет сайта. Контакты и файлы остаются на устройстве.</small>
+      <small>Макет. Данные остаются на устройстве. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></small>
     </form>
     <button class="dark" id="done" hidden>Готово</button>
   </dialog>

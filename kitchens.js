@@ -181,6 +181,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let activeKitchen;
 let currentPhoto = 0;
 let filter = 'projects';
+let portfolioHash = '#projects';
 let wantsPlayback = !reducedMotion.matches;
 let filmVisible = true;
 select('.skip').onclick = () => (home.hidden ? project : home).focus();
@@ -207,6 +208,28 @@ window.addEventListener('scroll', updateHeader, { passive: true });
 // The order of the film is independent from the gallery filters and sorting.
 const chapters = ['wood', 'island', 'ivory', 'lagoon', 'linen', 'stone']
   .map(id => kitchens.find(kitchen => kitchen.id === id));
+// Each scene has a companion photograph from a different installation.
+const showcase = select('.showcase');
+const highlights = ['island', 'pine', 'wood', 'sage', 'stone', 'linen'].map(id => {
+  const kitchen = kitchens.find(item => item.id === id);
+  const image = new Image();
+  image.alt = '';
+  image.decoding = 'async';
+  image.style.objectPosition = kitchen.focus;
+  const file = kitchen.images[id === 'wood' ? 1 : 0][0];
+  showcase.querySelector('.showcase-photos').append(image);
+  return { kitchen, image, src: photos + file };
+});
+function showHighlight(index) {
+  const current = highlights[index];
+  const next = highlights[(index + 1) % highlights.length];
+  if (!current.image.src) current.image.src = current.src;
+  if (!next.image.src) next.image.src = next.src;
+  for (const item of highlights) item.image.classList.toggle('visible', item === current);
+  showcase.href = '#kitchen/' + current.kitchen.id;
+  showcase.querySelector('.showcase-title').textContent = current.kitchen.title;
+  showcase.querySelector('.sequence').textContent = (index + 1) + ' / ' + highlights.length;
+}
 const framing = [
   { cut: 5.2, wide: '77%', detail: '28%' },
   { cut: 4.4, wide: '67%', detail: '58%' },
@@ -230,6 +253,7 @@ function showChapter(time) {
   const frame = framing[index];
   movie.style.setProperty('--focus', time % seconds < frame.cut ? frame.wide : frame.detail);
   if (featured.dataset.chapter !== kitchen.id) {
+    showHighlight(index);
     featured.dataset.chapter = kitchen.id;
     featured.href = '#kitchen/' + kitchen.id;
     featured.textContent = kitchen.title;
@@ -337,7 +361,7 @@ function fillPortfolio() {
     grid.append(card);
   }
   for (const link of document.querySelectorAll('.filters a')) {
-    if (link.hash === '#' + filter) link.setAttribute('aria-current', 'true');
+    if (link.hash === portfolioHash) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
 }
@@ -372,8 +396,8 @@ function displayKitchen(kitchen) {
   select('#project h1').textContent = kitchen.title;
   select('.type').textContent = kitchen.type;
   select('.story').textContent = kitchen.story;
-  select('#back').href = '#' + filter;
-  select('#back').textContent = '← ' + ({projects:'Все проекты', modern:'Современные кухни', classic:'Классические кухни'})[filter];
+  select('#back').href = portfolioHash;
+  select('#back').textContent = '← ' + ({projects:'Наши работы', modern:'Современные кухни', classic:'Классические кухни'})[filter];
   const strip = select('.strip');
   strip.replaceChildren();
   kitchen.images.forEach((image, i) => {
@@ -416,7 +440,7 @@ const categories = {
 
 function route() {
   const hash = location.hash.slice(1);
-  const backToGrid = activeKitchen && hash === filter;
+  const backToGrid = activeKitchen && location.hash === portfolioHash;
   activeKitchen = kitchens.find(k => 'kitchen/' + k.id === hash);
   home.hidden = Boolean(activeKitchen);
   project.hidden = !activeKitchen;
@@ -425,13 +449,18 @@ function route() {
   if (quiz.open) quiz.close();
   if (lead.open) lead.close();
   if (activeKitchen) {
-    if (filter !== activeKitchen.style) filter = 'projects';
+    if (filter !== activeKitchen.style) {
+      filter = 'projects';
+      portfolioHash = '#projects';
+    }
     document.title = activeKitchen.title + ' | ОРАНЖ Мебель';
     displayKitchen(activeKitchen);
     window.scrollTo(0, 0);
   } else {
     const category = Object.hasOwn(categories, hash);
-    filter = category ? hash : 'projects';
+    const inlineStyle = /^projects\/(modern|classic)$/.exec(hash)?.[1];
+    filter = category ? hash : inlineStyle || 'projects';
+    portfolioHash = category || inlineStyle ? location.hash : '#projects';
     home.classList.toggle('category', category);
     collection.hidden = !category;
     document.title = homeTitle;
@@ -442,14 +471,14 @@ function route() {
       document.title = title + ' | ОРАНЖ Мебель';
     }
     fillPortfolio();
-    if (backToGrid) select('#projects').scrollIntoView();
+    if (backToGrid || inlineStyle) select('#projects').scrollIntoView();
     else if (category) window.scrollTo(0, 0);
     else if (hash === 'estimate') {
       window.scrollTo(0, 0);
       openLead('estimate');
     } else (document.getElementById(hash) || document.body).scrollIntoView();
   }
-  select('.crumb').hidden = !categories[filter] || !!activeKitchen;
+  select('.crumb').hidden = collection.hidden || !!activeKitchen;
   select('.crumb span').textContent = categories[filter]?.[0] || '';
   updateHeader();
   syncVideo();
@@ -631,20 +660,39 @@ contact.onsubmit = event => {
 };
 quiz.onclose = syncVideo;
 
-// One fixed deadline for the mock offer, shared across visits.
+// Start once when the offer is actually seen. A reload must not extend it.
 const countdown = select('.countdown');
-const deadline = Date.parse(countdown.dataset.until);
-const units = [
-  ['день', 'дня', 'дней'], ['час', 'часа', 'часов'],
-  ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']
-];
+const offerKey = 'orangeKitchen.offer.v1';
+const offerWindow = 10 * 60 * 1000;
+const units = [['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
 const plurals = new Intl.PluralRules('ru');
+let deadline = 0;
+let offerTimer;
+function readDeadline() {
+  try { return Number(localStorage.getItem(offerKey)) || 0; }
+  catch {
+    try { return Number(sessionStorage.getItem(offerKey)) || 0; }
+    catch { return 0; }
+  }
+}
+function startOffer() {
+  if (!deadline) {
+    deadline = readDeadline();
+    if (!deadline) {
+      deadline = Date.now() + offerWindow;
+      try { localStorage.setItem(offerKey, String(deadline)); }
+      catch {
+        try { sessionStorage.setItem(offerKey, String(deadline)); } catch {}
+      }
+    }
+  }
+  tickOffer();
+}
 function tickOffer() {
-  const remaining = Math.ceil((deadline - Date.now()) / 1000);
-  countdown.hidden = !(remaining > 0);
-  if (countdown.hidden) return;
-  const values = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24,
-    Math.floor(remaining / 60) % 60, remaining % 60];
+  clearTimeout(offerTimer);
+  const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  countdown.hidden = false;
+  const values = [Math.floor(remaining / 60), remaining % 60];
   countdown.querySelectorAll('b').forEach((number, i) => {
     const value = String(values[i]).padStart(2, '0');
     if (number.textContent === value) return;
@@ -652,15 +700,51 @@ function tickOffer() {
     const plural = plurals.select(values[i]);
     number.nextElementSibling.textContent = units[i][plural === 'one' ? 0 : plural === 'few' ? 1 : 2];
   });
-  setTimeout(tickOffer, 1000);
+  const clock = String(values[0]).padStart(2,'0') + ':' + String(values[1]).padStart(2,'0');
+  select('#offer-clock').textContent = 'Осталось ' + clock;
+  if (remaining) {
+    offerTimer = setTimeout(tickOffer, 1000);
+    return;
+  }
+  countdown.querySelector('p').textContent = 'Время предложения истекло';
+  select('.offer h2').textContent = 'Обсудим вашу кухню?';
+  for (const button of document.querySelectorAll('[data-lead="offer"]')) {
+    button.dataset.lead = 'estimate';
+    if (button.matches('.special')) {
+      button.querySelector('span').textContent = 'Консультация';
+      button.querySelector('.gift').hidden = true;
+    } else if (button.closest('footer')) button.hidden = true;
+    else button.textContent = 'Обсудить проект ↗';
+  }
+  if (lead.open && form.dataset.kind === 'offer' && !form.hidden) {
+    select('#offer-clock').textContent = 'Время предложения истекло. Можно запросить консультацию.';
+    form.dataset.kind = 'estimate';
+    form.querySelector('[type=submit]').textContent = 'Запросить консультацию';
+    select('#explain').textContent = 'Как с вами связаться?';
+  }
 }
-tickOffer();
+const offerObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting && !document.hidden) {
+    startOffer();
+    offerObserver.disconnect();
+  }
+}, {threshold: 0.15});
+offerObserver.observe(select('#offer'));
+function resumeOffer() {
+  const saved = readDeadline();
+  if (saved) deadline = saved;
+  if (deadline) tickOffer();
+  else offerObserver.observe(select('#offer'));
+}
+window.addEventListener('pageshow', resumeOffer);
+window.addEventListener('storage', event => { if (event.key === offerKey) resumeOffer(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resumeOffer(); });
 
 // Local preview only. No request or file upload leaves the browser.
 const leads = {
-  catalog: ['Каталог кухонь', 'Куда прислать каталог современных и классических кухонь?', 'Получить каталог'],
+  catalog: ['Каталог кухонь', 'Куда прислать каталог?', 'Получить каталог'],
   estimate: ['Расчёт кухни', 'Укажите размеры или приложите фото. Если плана пока нет, обсудим детали с вами.', 'Запросить расчёт'],
-  offer: ['Предложение месяца', 'Куда прислать условия спецпредложения на кухню и срок его действия?', 'Узнать условия']
+  offer: ['Предложение месяца', 'Куда прислать условия предложения?', 'Узнать условия']
 };
 const form = lead.querySelector('form');
 const tel = form.elements.tel;
@@ -687,6 +771,11 @@ function showFiles() {
 }
 plan.onchange = showFiles;
 function openLead(kind, kitchen = activeKitchen, preferences = []) {
+  if (kind === 'offer') {
+    startOffer();
+    if (Date.now() >= deadline) kind = 'estimate';
+  }
+  select('#offer-clock').hidden = kind !== 'offer';
   const [title, text, action] = leads[kind];
   const estimate = kind === 'estimate';
   form.reset();
@@ -711,12 +800,16 @@ function openLead(kind, kitchen = activeKitchen, preferences = []) {
   arrow.setAttribute('aria-hidden', 'true');
   arrow.textContent = '↗';
   form.querySelector('[type=submit]').replaceChildren(action, arrow);
+  lead.dispatchEvent(new Event('restore-channel'));
   lead.showModal();
   lead.scrollTop = 0;
   syncVideo();
 }
 for (const button of document.querySelectorAll('[data-lead]')) {
-  button.onclick = () => openLead(button.dataset.lead);
+  button.onclick = () => {
+    openLead(button.dataset.lead);
+    if (button.dataset.contact) form.elements.channel.value = button.dataset.contact;
+  };
 }
 tel.oninput = () => tel.setCustomValidity('');
 form.onsubmit = event => {
@@ -728,6 +821,7 @@ form.onsubmit = event => {
     return;
   }
   form.hidden = true;
+  select('#offer-clock').hidden = true;
   select('#lead-title').textContent = 'Форма заполнена';
   select('#explain').textContent = 'Это пример заявки. Отправка в Битрикс24 пока отключена.';
   select('#done').hidden = false;
@@ -749,4 +843,5 @@ for (const dialog of [lead, viewer, finish, quiz]) {
         event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
   };
 }
+resumeOffer();
 route();
