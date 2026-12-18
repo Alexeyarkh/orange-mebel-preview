@@ -161,13 +161,19 @@
     <button class="close" aria-label="Закрыть"></button>
     <p class="step"></p>
     <h2 id="question" tabindex="-1"></h2>
-    <div class="options"></div>
-    <div id="match" hidden>
-      <a><img alt="" width="900" height="420"><span></span></a>
-      <p></p>
-      <button class="primary">Обсудить с дизайнером <span aria-hidden="true">↗</span></button>
-    </div>
-    <button id="previous" class="text">← Назад</button>
+    <div class="quiz-choices" role="group" aria-labelledby="question"></div>
+    <form id="quiz-contact" hidden>
+      <p id="quiz-summary"></p>
+      <div class="pair"><label>Имя *<input name="name" autocomplete="given-name" required pattern=".*\S.*"></label>
+      <label>Телефон *<input type="tel" name="phone" autocomplete="tel" required placeholder="+7 (999) 123-45-67"></label></div>
+      <label>Электронная почта<input type="email" name="email" autocomplete="email"></label>
+      <label>Сообщение<textarea name="message" rows="2"></textarea></label>
+      <label>Приложить план или фотографии<input name="attachments" type="file" multiple accept="image/*,.pdf"></label>
+      <label class="quiz-consent"><input type="checkbox" required> Согласен на обработку указанных данных для консультации</label>
+      <button class="primary">Запросить дизайн-проект</button>
+      <small>Демонстрационная форма. Контакты и файлы остаются на устройстве.</small>
+    </form>
+    <div class="quiz-controls"><button id="previous" class="text"></button><button id="advance" class="primary">Далее</button></div>
   </dialog>
   <footer id="contact">
     <div class="wrap">

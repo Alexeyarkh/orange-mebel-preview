@@ -566,3 +566,32 @@ form small { color: #5c5751; text-align: center; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+#quiz { width:min(1040px,95vw); max-height:94dvh; padding:clamp(28px,4vw,60px); }
+#quiz .step { color:#815019; }
+#quiz #question { padding-right:20px; }
+.quiz-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.quiz-choices button { position:relative; overflow:hidden; border:2px solid transparent; border-radius:12px; background:#efede8; color:var(--ink); text-align:left; }
+.quiz-choices button img { width:100%; height:clamp(120px,21vh,235px); object-fit:cover; }
+.quiz-choices button span { display:block; padding:12px; font-size:16px; }
+.quiz-choices button[aria-pressed=true] { border-color:#b25d0b; background:#ffe9d2; }
+.quiz-choices button[aria-pressed=true]::after { content:'✓'; position:absolute; right:8px;top:8px; background:#ffab52; color:#211b14; width:26px; height:26px; display:grid; place-items:center; border-radius:50%; }
+.quiz-choices[data-kind=plans] { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.plan-icon { display:block; position:relative; width:72%; height:auto; aspect-ratio:1.4; margin:26px auto 8px; border:0 solid #554b42; border-top-width:14px; }
+.plan-icon.parallel { border-bottom-width:14px; }
+.plan-icon.corner,.plan-icon.u,.plan-icon.isle { border-left-width:14px; }
+.plan-icon.u { border-right-width:14px; }
+.plan-icon.isle::after { content:''; position:absolute; bottom:8%; left:30%; width:56%; height:18%; background:#a46b3c; }
+.quiz-controls { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-top:18px; }
+.quiz-controls .primary:disabled { background:#ddd9d2; color:#645e56; cursor:default; }
+#quiz-contact { max-width:640px; }
+.quiz-consent { display:flex; align-items:center; gap:10px; }
+.quiz-consent input { width:18px; height:18px; min-height:0; flex:none; }
+@media(max-width:700px) {
+ #quiz {padding:32px 16px 20px;}
+ .quiz-choices {gap:8px;}
+ .quiz-choices[data-kind=plans] {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .quiz-choices button span {font-size:14px;padding:9px;}
+ .quiz-controls {flex-wrap:wrap;}
+ .quiz-controls .primary {min-height:44px;font-size:12px;padding-inline:13px;}
+}

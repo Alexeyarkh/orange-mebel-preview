@@ -467,95 +467,88 @@ document.addEventListener('click', event => {
 });
 
 const questions = [
-  {
-    title: 'Какой стиль вам ближе?',
-    choices: [['Современный', 'linen'], ['Классический', 'ivory'], ['Рассмотрю оба', 'wood']]
-  },
-  {
-    title: 'Что нравится в отделке?',
-    choices: [['Светлые оттенки', 'sand'], ['Дерево', 'wood'], ['Зелёные оттенки', 'pine']]
-  },
-  {
-    title: 'Какая планировка вам нужна?',
-    choices: [['Прямая', 'linen'], ['Угловая', 'sage'], ['Со стойкой или островом', 'island'], ['Пока не знаю']]
-  }
+  {title:'Где будет ваша кухня?', choices:[['В частном доме','island'],['В квартире','linen']]},
+  {title:'Какая планировка вам подходит?', choices:[['Линейная','line'],['Параллельная','parallel'],['Угловая','corner'],['П-образная','u'],['С островом','isle']]},
+  {title:'Какой интерьер вам ближе?', choices:[['Дерево и графит','wood'],['Светлая классика','ivory'],['Мягкий зелёный','sage'],['Лаконичный светлый','milk']]}
 ];
 const answers = [];
-const result = select('#match');
-const question = select('#question');
-const options = select('.options');
+let quizStep = 0;
+const contact = select('#quiz-contact');
+const choices = select('.quiz-choices');
+const advance = select('#advance');
 const previous = select('#previous');
-
-function showQuestion() {
-  const step = answers.length;
-  const current = questions[step];
-  previous.hidden = step === 0;
-  result.hidden = Boolean(current);
-  options.hidden = !current;
-  options.replaceChildren();
-  if (current) {
-    select('.step').textContent = 'Вопрос ' + (step + 1) + ' из ' + questions.length;
-    question.textContent = current.title;
-    for (const [label, sample] of current.choices) {
+function paintQuiz() {
+  const item = questions[quizStep];
+  select('.step').textContent = 'Как выбрать кухню · Шаг ' + (quizStep + 1) + ' из 4';
+  const heading = select('#question');
+  heading.textContent = item?.title || 'Обсудить дизайн-проект';
+  choices.replaceChildren();
+  contact.hidden = !!item;
+  advance.hidden = !item;
+  previous.hidden = false;
+  previous.textContent = quizStep ? '← Назад' : 'В каталог кухонь';
+  advance.textContent = quizStep === 2 ? 'К заявке' : 'Следующий вопрос';
+  advance.disabled = !answers[quizStep];
+  choices.dataset.kind = quizStep === 1 ? 'plans' : 'photos';
+  if (item) {
+    for (const [label, key] of item.choices) {
       const button = document.createElement('button');
-      if (sample) {
-        const kitchen = kitchens.find(item => item.id === sample);
-        const image = new Image();
-        image.alt = '';
-        image.src = photos + kitchen.images[0][0];
-        image.style.objectPosition = kitchen.focus;
-        button.append(image);
+      button.setAttribute('aria-pressed', answers[quizStep] === label);
+      const kitchen = kitchens.find(k => k.id === key);
+      if (quizStep === 1) {
+        const plan = document.createElement('i');
+        plan.className = 'plan-icon ' + key;
+        plan.setAttribute('aria-hidden','true');
+        button.append(plan);
+      } else {
+        const img = new Image();
+        img.src = photos + kitchen.images[0][0];
+        img.alt = '';
+        button.append(img);
       }
-      button.append(label);
+      const caption = document.createElement('span');
+      caption.textContent = label;
+      button.append(caption);
       button.onclick = () => {
-        answers.push(label);
-        showQuestion();
+        answers[quizStep] = label;
+        for (const other of choices.children) other.setAttribute('aria-pressed', other === button);
+        advance.disabled = false;
       };
-      options.append(button);
+      choices.append(button);
     }
   } else {
-    showRecommendation();
+    select('#quiz-summary').textContent = answers.join(' · ');
   }
   quiz.scrollTop = 0;
-  question.focus({preventScroll: true});
+  heading.focus({preventScroll:true});
 }
-
-function showRecommendation() {
-  const [style, tone, layout] = answers;
-  const selectedStyle = { 'Современный': 'modern', 'Классический': 'classic' }[style];
-  const candidates = kitchens.filter(k => !selectedStyle || k.style === selectedStyle);
-  const score = k => Number(k.layout === layout) * 2 + Number(k.tone === tone);
-  const kitchen = candidates.sort((a,b) => score(b) - score(a))[0];
-  const tips = {
-    'Прямая': 'Для прямой кухни оставьте между мойкой и плитой свободную поверхность для готовки.',
-    'Угловая': 'В угловой кухне проверьте, смогут ли соседние дверцы и ящики открываться одновременно.',
-    'Со стойкой или островом': 'Перед выбором острова отметьте его контур на полу и проверьте, удобно ли проходить мимо открытых ящиков.',
-    'Пока не знаю': 'Отметьте на плане окно, дверь и выводы воды. Это поможет выбрать место для мойки и расставить технику.'
-  };
-  const changes = [];
-  if (layout !== 'Пока не знаю' && kitchen.layout !== layout) changes.push('планировку');
-  if (tone !== kitchen.tone) changes.push('отделку');
-  const note = changes.length ? 'В этом проекте под ваши пожелания стоит изменить ' + changes.join(' и ') + '. ' : '';
-  select('.step').textContent = 'За основу можно взять проект';
-  question.textContent = kitchen.title;
-  result.querySelector('img').src = photos + kitchen.images[0][0];
-  result.querySelector('a').href = '#kitchen/' + kitchen.id;
-  result.querySelector('span').textContent = 'Смотреть проект ↗';
-  result.querySelector('p').textContent = note + tips[layout];
-  result.querySelector('button').onclick = () => {
-    quiz.close();
-    openLead('estimate', kitchen, answers);
-  };
-}
+advance.onclick = () => { if (answers[quizStep]) { quizStep++; paintQuiz(); } };
+previous.onclick = () => {
+  if (quizStep) { quizStep--; paintQuiz(); }
+  else { quiz.close(); location.hash = 'projects'; select('#projects').scrollIntoView(); }
+};
 select('#start-quiz').onclick = () => {
+  quizStep = 0;
   answers.length = 0;
+  contact.reset();
+  contact.elements.phone.setCustomValidity('');
   quiz.showModal();
-  showQuestion();
+  paintQuiz();
   syncVideo();
 };
-previous.onclick = () => {
-  answers.pop();
-  showQuestion();
+contact.elements.phone.oninput = () => contact.elements.phone.setCustomValidity('');
+contact.onsubmit = event => {
+  event.preventDefault();
+  const phone = contact.elements.phone;
+  if (!/^(?:7|8)?\d{10}$/.test(phone.value.replace(/[\s()+-]/g,''))) {
+    phone.setCustomValidity('Проверьте номер телефона.');
+    phone.reportValidity();
+    return;
+  }
+  contact.hidden = previous.hidden = true;
+  select('#question').textContent = 'Демонстрационная заявка заполнена';
+  select('.step').textContent = answers.join(' · ');
+  select('#question').focus();
 };
 quiz.onclose = syncVideo;
 
