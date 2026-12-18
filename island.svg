@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 363" width="760" height="363" fill="#232321">
+  <defs>
+    <pattern id="flutes" width="5" height="10" patternUnits="userSpaceOnUse">
+      <path fill="#232321" d="M0 0h5v10H0z"/>
+      <path stroke="#565550" stroke-width=".65" d="M.5 0v10"/>
+    </pattern>
+  </defs>
+  <!-- Counter and inset plinth -->
+  <path d="M7 114h746v8H7zM43 338h674v19H43z"/>
+  <path d="M9 124h18v212H9zM733 124h18v212h-18z" fill="url(#flutes)"/>
+  <path d="M29 124h168v212H29zM199 124h177v212H199zM378 124h353v62H378zM378 188h353v73H378zM378 263h353v73H378z"/>
+  <path d="M30 129h345m4 0h351M379 193h351M379 268h351" stroke="#484845" stroke-width="1.5"/>
+  <path d="M35 132v198h156V132M205 132v198h165V132M384 132v48h341v-48M384 196v59h341v-59M384 271v59h341v-59" stroke="#f3f3f0" stroke-width=".85" fill="none"/>
+  <!-- A single arched mixer, with a separate lever -->
+  <path d="M630 110V42a28 28 0 0 0-56 0v14" fill="none" stroke="#232321" stroke-width="6.8"/>
+  <rect x="568" y="48" width="12" height="18" rx="1.7"/>
+  <path d="M623 114v-8h14v8m-15-8h16M650 114v-9h12v9m-8-11V83h4v20"/>
+  <path d="M537 112h80v2h-80zM76 111h149v3H76z"/>
+  <!-- Fruit bowl -->
+  <circle cx="132" cy="87" r="15.5" fill="#e7852d"/>
+  <circle cx="165" cy="90" r="16" fill="#efa14e"/>
+  <circle cx="149" cy="91" r="15" fill="#ffb05a"/>
+  <path d="M133 72c-8-1-14-4-18-12 11 0 16 4 18 12zm0 0q1-8 6-10l1 2q-4 3-6 8zM165 75q2-11 15-13-3 11-15 13z"/>
+  <path d="M101 92h98q-4 10-34 15l-1 4h-28l-1-4q-30-5-34-15z"/>
+</svg>
