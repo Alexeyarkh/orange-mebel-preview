@@ -1,26 +1,33 @@
 @font-face {
-  font-family: Unbounded;
-  src: url("assets/Unbounded.ttf") format("truetype");
+  font-family: Benzin;
+  src: url("Benzin-Regular.woff2") format("woff2");
   font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Benzin;
+  src: url("Benzin-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 
 * { box-sizing: border-box; }
 :root {
-  --display: Unbounded, "Helvetica Neue", Arial, sans-serif;
+  --display: Benzin, Arial, sans-serif;
   --paper: #faf9f6;
   --ink: #211f1b;
   --orange: #ffa348;
   --margin: clamp(22px, 5.2vw, 104px);
   --nav: 92px;
-  font: 16px/1.4 "Helvetica Neue", Arial, sans-serif;
+  font: 16px/1.4 var(--display);
   color: var(--ink);
   background: var(--paper);
   scroll-padding-top: var(--nav);
 }
 [hidden] { display: none !important; }
 body, h1, h2, h3, figure, p, fieldset, button { margin: 0; }
-button, input, textarea, select { color: inherit; font: inherit; }
+button, input, textarea, select, ::file-selector-button { color: inherit; font: inherit; }
 button, fieldset, dialog { padding: 0; background: none; border: 0; min-width: 0; }
 button, summary { cursor: pointer; }
 button, summary, a { touch-action: manipulation; }
@@ -53,7 +60,7 @@ header {
 }
 .crumb { display: none; }
 @media (min-width: 1650px) {
-  header.solid .crumb { display: block; font: 14px "Helvetica Neue",Arial,sans-serif; margin: 0 auto 0 12px; color: #68655e; }
+  header.solid .crumb { display: block; font: 14px var(--display); margin: 0 auto 0 12px; color: #68655e; }
   .crumb:not([hidden]) + nav { margin-right: 3vw; }
 }
 .brand { width: clamp(103px, 10.3vw, 175px); margin-left: -.5vw; flex: none; }
@@ -149,7 +156,7 @@ header :is(a,summary,button):hover, footer :is(a,button):hover { color: var(--or
 }
 .primary { color: #21190f; background: var(--orange); }
 .primary:hover { background: #ffb86e; }
-.primary span, .dark span, .caption span { font-size: 1.28em; line-height: 1; font-family: Arial, sans-serif; }
+.primary span, .dark span, .caption span { font-size: 1.28em; line-height: 1; font-family: var(--display); }
 .secondary { border: 1px solid #fffa; gap: 13px; background: #17130d30; backdrop-filter: blur(10px); }
 .dark { background: var(--ink); color: white; }
 .dark:hover { background: #4d4236; }
@@ -178,7 +185,7 @@ header :is(a,summary,button):hover, footer :is(a,button):hover { color: var(--or
 .chapters button:hover::before { background: white; }
 .featured-project { display: flex; gap: 15px; align-items: center; margin: 0 16px 0 auto; }
 #featured { text-align: right; font: 14px/1.5 var(--display); }
-#featured::after { content: "↗"; font: 18px Arial,sans-serif; margin-left: 12px; }
+#featured::after { content: "↗"; font: 18px var(--display); margin-left: 12px; }
 #featured:hover { color: var(--orange); }
 
 /* Portfolio */
@@ -223,7 +230,7 @@ header :is(a,summary,button):hover, footer :is(a,button):hover { color: var(--or
 .cover span {
   position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center;
   color: white; width: 45px; height: 45px; border-radius: 50%; border: 1px solid #ffffff87;
-  font: 23px/1 Arial,sans-serif; background: linear-gradient(145deg,#fff3,#fff1),#16130f49;
+  font: 23px/1 var(--display); background: linear-gradient(145deg,#fff3,#fff1),#16130f49;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   transition: background .25s, color .25s, border .25s;
 }
