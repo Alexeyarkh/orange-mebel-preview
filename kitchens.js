@@ -208,28 +208,6 @@ window.addEventListener('scroll', updateHeader, { passive: true });
 // The order of the film is independent from the gallery filters and sorting.
 const chapters = ['wood', 'island', 'ivory', 'lagoon', 'linen', 'stone']
   .map(id => kitchens.find(kitchen => kitchen.id === id));
-// Each scene has a companion photograph from a different installation.
-const showcase = select('.showcase');
-const highlights = ['island', 'pine', 'wood', 'sage', 'stone', 'linen'].map(id => {
-  const kitchen = kitchens.find(item => item.id === id);
-  const image = new Image();
-  image.alt = '';
-  image.decoding = 'async';
-  image.style.objectPosition = kitchen.focus;
-  const file = kitchen.images[id === 'wood' ? 1 : 0][0];
-  showcase.querySelector('.showcase-photos').append(image);
-  return { kitchen, image, src: photos + file };
-});
-function showHighlight(index) {
-  const current = highlights[index];
-  const next = highlights[(index + 1) % highlights.length];
-  if (!current.image.src) current.image.src = current.src;
-  if (!next.image.src) next.image.src = next.src;
-  for (const item of highlights) item.image.classList.toggle('visible', item === current);
-  showcase.href = '#kitchen/' + current.kitchen.id;
-  showcase.querySelector('.showcase-title').textContent = current.kitchen.title;
-  showcase.querySelector('.sequence').textContent = (index + 1) + ' / ' + highlights.length;
-}
 const framing = [
   { cut: 5.2, wide: '77%', detail: '28%' },
   { cut: 4.4, wide: '67%', detail: '58%' },
@@ -253,7 +231,6 @@ function showChapter(time) {
   const frame = framing[index];
   movie.style.setProperty('--focus', time % seconds < frame.cut ? frame.wide : frame.detail);
   if (featured.dataset.chapter !== kitchen.id) {
-    showHighlight(index);
     featured.dataset.chapter = kitchen.id;
     featured.href = '#kitchen/' + kitchen.id;
     featured.textContent = kitchen.title;
@@ -590,7 +567,8 @@ function drawKitchenPlan(key) {
 
 function paintQuiz() {
   const item = questions[quizStep];
-  select('.step').textContent = 'Как выбрать кухню · Шаг ' + (quizStep + 1) + ' из 4';
+  quiz.classList.toggle('contact-step', !item);
+  select('.step').textContent = item ? 'Как выбрать кухню · Шаг ' + (quizStep + 1) + ' из 4' : 'Шаг 4 из 4';
   const heading = select('#question');
   heading.textContent = item?.title || 'Обсудить дизайн-проект';
   choices.replaceChildren();
@@ -639,6 +617,7 @@ select('#start-quiz').onclick = () => {
   quizStep = 0;
   answers.length = 0;
   contact.reset();
+  showQuizFiles();
   contact.elements.phone.setCustomValidity('');
   quiz.showModal();
   paintQuiz();
@@ -691,7 +670,12 @@ function startOffer() {
 function tickOffer() {
   clearTimeout(offerTimer);
   const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  countdown.hidden = false;
+  // The personal countdown expires once. The monthly offer keeps its own form.
+  countdown.hidden = !remaining;
+  if (!remaining) {
+    select('#offer-clock').hidden = true;
+    return;
+  }
   const values = [Math.floor(remaining / 60), remaining % 60];
   countdown.querySelectorAll('b').forEach((number, i) => {
     const value = String(values[i]).padStart(2, '0');
@@ -702,26 +686,7 @@ function tickOffer() {
   });
   const clock = String(values[0]).padStart(2,'0') + ':' + String(values[1]).padStart(2,'0');
   select('#offer-clock').textContent = 'Осталось ' + clock;
-  if (remaining) {
-    offerTimer = setTimeout(tickOffer, 1000);
-    return;
-  }
-  countdown.querySelector('p').textContent = 'Время предложения истекло';
-  select('.offer h2').textContent = 'Обсудим вашу кухню?';
-  for (const button of document.querySelectorAll('[data-lead="offer"]')) {
-    button.dataset.lead = 'estimate';
-    if (button.matches('.special')) {
-      button.querySelector('span').textContent = 'Консультация';
-      button.querySelector('.gift').hidden = true;
-    } else if (button.closest('footer')) button.hidden = true;
-    else button.textContent = 'Обсудить проект ↗';
-  }
-  if (lead.open && form.dataset.kind === 'offer' && !form.hidden) {
-    select('#offer-clock').textContent = 'Время предложения истекло. Можно запросить консультацию.';
-    form.dataset.kind = 'estimate';
-    form.querySelector('[type=submit]').textContent = 'Запросить консультацию';
-    select('#explain').textContent = 'Как с вами связаться?';
-  }
+  offerTimer = setTimeout(tickOffer, 1000);
 }
 const offerObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !document.hidden) {
@@ -748,9 +713,10 @@ const leads = {
 };
 const form = lead.querySelector('form');
 const tel = form.elements.tel;
-const plan = form.elements.plan;
-const files = select('.files');
-function showFiles() {
+const showFiles = () => renderFiles(form.elements.plan);
+const showQuizFiles = () => renderFiles(contact.elements.attachments);
+function renderFiles(plan) {
+  const files = plan.form.querySelector('.files');
   files.replaceChildren();
   for (const file of plan.files) {
     const item = document.createElement('span');
@@ -763,19 +729,17 @@ function showFiles() {
     reset.textContent = 'Отменить выбор';
     reset.onclick = () => {
       plan.value = '';
-      showFiles();
+      renderFiles(plan);
       plan.focus();
     };
     files.append(reset);
   }
 }
-plan.onchange = showFiles;
+form.elements.plan.onchange = showFiles;
+contact.elements.attachments.onchange = showQuizFiles;
 function openLead(kind, kitchen = activeKitchen, preferences = []) {
-  if (kind === 'offer') {
-    startOffer();
-    if (Date.now() >= deadline) kind = 'estimate';
-  }
-  select('#offer-clock').hidden = kind !== 'offer';
+  if (kind === 'offer') startOffer();
+  select('#offer-clock').hidden = kind !== 'offer' || Date.now() >= deadline;
   const [title, text, action] = leads[kind];
   const estimate = kind === 'estimate';
   form.reset();

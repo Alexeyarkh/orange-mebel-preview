@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Макет | Кухни на заказ в Твери | ОРАНЖ Мебель</title>
   <meta name="description" content="Современные и классические кухни ОРАНЖ Мебель в Твери. Посмотрите проекты, получите каталог или обсудите расчёт кухни с дизайнером.">
-  <link rel="stylesheet" href="kitchens.css?v=showcase1">
-  <script src="kitchens.js?v=showcase1" defer></script>
+  <link rel="stylesheet" href="kitchens.css?v=studio2">
+  <script src="kitchens.js?v=studio2" defer></script>
   <script src="preferences.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -55,11 +55,6 @@
             <button class="secondary" data-lead="catalog"><i class="book" aria-hidden="true"></i>Получить каталог</button>
           </div>
         </div>
-        <a class="showcase" href="#kitchen/island">
-          <span class="showcase-photos"></span>
-          <span class="showcase-label"><span>Избранные кухни</span><span class="sequence" aria-hidden="true"></span></span>
-          <span class="showcase-title"></span>
-        </a>
       </div>
       <div class="wrap film">
         <button class="round" id="play" aria-label="Запустить видео"><i aria-hidden="true"></i></button>
@@ -106,9 +101,10 @@
         <figcaption>Юрий Архипенков, основатель ОРАНЖ Мебель</figcaption>
       </figure>
       <div>
-        <h2>Оранж Мебель</h2>
-        <p>Делаем кухни на заказ в Твери. Начинаем с того, как вы пользуетесь кухней каждый день. Где удобнее завтракать, сколько места оставить для готовки, что хочется держать под рукой?</p>
-        <p>Пришлите план комнаты или фото понравившейся кухни. Обсудим с вами расстановку техники, хранение и отделку фасадов.</p>
+        <h2>ОРАНЖ Мебель</h2>
+        <p>Юрий Архипенков начинал как мебельный мастер. Первые клиенты приходили к нему по рекомендации. Со временем Юрий открыл собственное производство и собрал команду ОРАНЖ Мебель в Твери.</p>
+        <p>Мы проектируем, изготавливаем и устанавливаем кухни. В проекте <a href="#kitchen/island">«Светлый остров»</a> за одной столешницей можно и готовить, и завтракать вдвоём. После завтрака стулья задвигаются под остров и освобождают проход.</p>
+        <p>Приходите в наш шоурум на Псковской, 7. Возьмите с собой план квартиры или фото кухни, которая вам нравится. Покажем материалы и обсудим, какие решения подойдут для вашего дома.</p>
         <button class="dark" data-lead="estimate">Обсудить проект <span aria-hidden="true">↗</span></button>
       </div>
     </section>
@@ -174,8 +170,13 @@
       <label>Телефон *<input type="tel" name="phone" autocomplete="tel" required placeholder="+7 (999) 123-45-67"></label></div>
       <label>Электронная почта<input type="email" name="email" autocomplete="email"></label>
       <label>Сообщение<textarea name="message" rows="2"></textarea></label>
-      <label>Приложить план или фотографии<input name="attachments" type="file" multiple accept="image/*,.pdf"></label>
-      <label class="quiz-consent"><input type="checkbox" required> Согласен на обработку указанных данных для консультации</label>
+      <label class="attach">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="m20 11-8.6 8.6a5.66 5.66 0 0 1-8-8l9.1-9.1a4 4 0 0 1 5.7 5.6l-9 9a2.25 2.25 0 0 1-3.2-3.2L14 6"/></svg>
+        <span>Приложить план или фото</span>
+        <input type="file" name="attachments" accept="image/*,.pdf" multiple>
+      </label>
+      <div class="files" aria-live="polite"></div>
+      <label class="quiz-consent"><input type="checkbox" required> Даю согласие на обработку данных для связи со мной</label>
       <button class="primary">Запросить дизайн-проект</button>
       <small>Макет. Данные остаются на устройстве. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></small>
     </form>
