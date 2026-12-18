@@ -641,16 +641,17 @@ quiz.onclose = syncVideo;
 
 // Start once when the offer is actually seen. A reload must not extend it.
 const countdown = select('.countdown');
-const offerKey = 'orangeKitchen.offer.v1';
+const offerKey = 'orangeKitchen.offer.v2';
+const previousOfferKey = 'orangeKitchen.offer.v1';
 const offerWindow = 10 * 60 * 1000;
 const units = [['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
 const plurals = new Intl.PluralRules('ru');
 let deadline = 0;
 let offerTimer;
-function readDeadline() {
-  try { return Number(localStorage.getItem(offerKey)) || 0; }
+function readDeadline(key = offerKey) {
+  try { return Number(localStorage.getItem(key)) || 0; }
   catch {
-    try { return Number(sessionStorage.getItem(offerKey)) || 0; }
+    try { return Number(sessionStorage.getItem(key)) || 0; }
     catch { return 0; }
   }
 }
@@ -658,7 +659,11 @@ function startOffer() {
   if (!deadline) {
     deadline = readDeadline();
     if (!deadline) {
-      deadline = Date.now() + offerWindow;
+      // Carry over a running countdown, but give past visitors the restored preview.
+      const previousEnd = readDeadline(previousOfferKey);
+      const now = Date.now();
+      deadline = previousEnd > now && previousEnd <= now + offerWindow
+        ? previousEnd : now + offerWindow;
       try { localStorage.setItem(offerKey, String(deadline)); }
       catch {
         try { sessionStorage.setItem(offerKey, String(deadline)); } catch {}
@@ -670,12 +675,8 @@ function startOffer() {
 function tickOffer() {
   clearTimeout(offerTimer);
   const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-  // The personal countdown expires once. The monthly offer keeps its own form.
-  countdown.hidden = !remaining;
-  if (!remaining) {
-    select('#offer-clock').hidden = true;
-    return;
-  }
+  countdown.hidden = false;
+  countdown.querySelector('p').textContent = remaining ? 'До конца вашего предложения' : 'Время истекло';
   const values = [Math.floor(remaining / 60), remaining % 60];
   countdown.querySelectorAll('b').forEach((number, i) => {
     const value = String(values[i]).padStart(2, '0');
@@ -685,8 +686,8 @@ function tickOffer() {
     number.nextElementSibling.textContent = units[i][plural === 'one' ? 0 : plural === 'few' ? 1 : 2];
   });
   const clock = String(values[0]).padStart(2,'0') + ':' + String(values[1]).padStart(2,'0');
-  select('#offer-clock').textContent = 'Осталось ' + clock;
-  offerTimer = setTimeout(tickOffer, 1000);
+  select('#offer-clock').textContent = remaining ? 'Осталось ' + clock : 'Время истекло. Уточните актуальные условия.';
+  if (remaining) offerTimer = setTimeout(tickOffer, 1000);
 }
 const offerObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !document.hidden) {
@@ -739,7 +740,7 @@ form.elements.plan.onchange = showFiles;
 contact.elements.attachments.onchange = showQuizFiles;
 function openLead(kind, kitchen = activeKitchen, preferences = []) {
   if (kind === 'offer') startOffer();
-  select('#offer-clock').hidden = kind !== 'offer' || Date.now() >= deadline;
+  select('#offer-clock').hidden = kind !== 'offer';
   const [title, text, action] = leads[kind];
   const estimate = kind === 'estimate';
   form.reset();
