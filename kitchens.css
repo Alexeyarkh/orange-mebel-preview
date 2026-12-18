@@ -577,11 +577,10 @@ form small { color: #5c5751; text-align: center; font-size: 13px; }
 .quiz-choices button[aria-pressed=true] { border-color:#b25d0b; background:#ffe9d2; }
 .quiz-choices button[aria-pressed=true]::after { content:'✓'; position:absolute; right:8px;top:8px; background:#ffab52; color:#211b14; width:26px; height:26px; display:grid; place-items:center; border-radius:50%; }
 .quiz-choices[data-kind=plans] { grid-template-columns:repeat(5,minmax(0,1fr)); }
-.plan-icon { display:block; position:relative; width:72%; height:auto; aspect-ratio:1.4; margin:26px auto 8px; border:0 solid #554b42; border-top-width:14px; }
-.plan-icon.parallel { border-bottom-width:14px; }
-.plan-icon.corner,.plan-icon.u,.plan-icon.isle { border-left-width:14px; }
-.plan-icon.u { border-right-width:14px; }
-.plan-icon.isle::after { content:''; position:absolute; bottom:8%; left:30%; width:56%; height:18%; background:#a46b3c; }
+.quiz-choices[data-kind=plans] button { background:#f7f4ef; text-align:center; }
+.quiz-choices[data-kind=plans] button[aria-pressed=true] { background:#fff3e5; }
+.quiz-choices[data-kind=plans] button span { padding:4px 4px 14px; font-size:clamp(12px,1.1vw,15px); }
+.plan-drawing { display:block; width:92%; height:auto; margin:14px auto 5px; }
 .quiz-controls { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-top:18px; }
 .quiz-controls .primary:disabled { background:#ddd9d2; color:#645e56; cursor:default; }
 #quiz-contact { max-width:640px; }

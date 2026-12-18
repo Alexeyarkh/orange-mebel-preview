@@ -477,6 +477,88 @@ const contact = select('#quiz-contact');
 const choices = select('.quiz-choices');
 const advance = select('#advance');
 const previous = select('#previous');
+// Each plan uses the same scale. Coordinates describe cabinets and appliance centers.
+const kitchenPlans = {
+  line: { runs: [[15,50,150,31]], sink:[87,65], hob:[145,65], fridge:[31,65] },
+  parallel: { runs: [[15,24,150,31],[15,95,150,31]], sink:[88,39], hob:[142,110], fridge:[32,110] },
+  corner: { runs: [[15,24,150,31],[15,55,31,71]], sink:[90,39], hob:[30,95], fridge:[149,39] },
+  u: { runs: [[15,24,150,31],[15,55,31,71],[134,55,31,71]], sink:[90,39], hob:[149,93], fridge:[31,109] },
+  isle: { runs: [[15,24,150,31],[15,55,31,71],[87,92,76,34]], sink:[90,39], hob:[125,109], fridge:[149,39] }
+};
+
+function drawKitchenPlan(key) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 540;
+  canvas.height = 450;
+  canvas.className = 'plan-drawing';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  const { runs, sink, hob, fridge } = kitchenPlans[key];
+  ctx.scale(3, 3);
+
+  function box(x, y, width, height, fill) {
+    ctx.fillStyle = fill;
+    ctx.fillRect(x, y, width, height);
+    ctx.strokeRect(x, y, width, height);
+  }
+  function path(points, close = false) {
+    ctx.beginPath();
+    for (const [index, point] of points.entries()) {
+      if (index === 0) ctx.moveTo(...point);
+      else ctx.lineTo(...point);
+    }
+    if (close) ctx.closePath();
+    ctx.stroke();
+  }
+  function circle(x, y, radius) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.lineWidth = 0.9;
+  ctx.strokeStyle = '#80736a';
+  for (const [x,y,w,h] of runs) {
+    box(x,y,w,h,'#e9e3dc');
+    const horizontal = w > h;
+    const span = horizontal ? w : h;
+    for (let offset = 30; offset < span - 15; offset += 30) {
+      if (horizontal) path([[x+offset,y],[x+offset,y+h]]);
+      else path([[x,y+offset],[x+w,y+offset]]);
+    }
+  }
+
+  const [fx,fy] = fridge;
+  const [sx,sy] = sink;
+  const [hx,hy] = hob;
+  ctx.strokeStyle = '#ac7956';
+  ctx.setLineDash([3,3]);
+  if (key === 'line') {
+    path([[fx,fy+14],[fx,100],[hx,100],[hx,hy+14]]);
+    path([[sx,sy+14],[sx,100]]);
+  } else {
+    const front = ([x,y]) => y < 50 ? [x,59] : x < 46 ? [49,y] : x > 145 && key === 'u' ? [131,y] : [x,y-19];
+    path([front(sink),front(hob),front(fridge)], true);
+  }
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#584e46';
+  box(fx-13,fy-13,26,26,'#fdfaf6');
+  path([[fx-13,fy+6],[fx+13,fy+6]]);
+  path([[fx+8,fy-2],[fx+8,fy+3]]);
+  box(sx-13,sy-11,26,22,'#fdfaf6');
+  ctx.beginPath();
+  ctx.roundRect(sx-9,sy-7,18,14,2);
+  ctx.stroke();
+  circle(sx,sy+2,1.4);
+  path([[sx,sy-12],[sx,sy-4],[sx+4,sy-4]]);
+  box(hx-12,hy-12,24,24,'#fdfaf6');
+  for (const dx of [-5.5,5.5]) {
+    for (const dy of [-5.5,5.5]) circle(hx+dx,hy+dy,3.4);
+  }
+  return canvas;
+}
+
 function paintQuiz() {
   const item = questions[quizStep];
   select('.step').textContent = 'Как выбрать кухню · Шаг ' + (quizStep + 1) + ' из 4';
@@ -496,10 +578,7 @@ function paintQuiz() {
       button.setAttribute('aria-pressed', answers[quizStep] === label);
       const kitchen = kitchens.find(k => k.id === key);
       if (quizStep === 1) {
-        const plan = document.createElement('i');
-        plan.className = 'plan-icon ' + key;
-        plan.setAttribute('aria-hidden','true');
-        button.append(plan);
+        button.append(drawKitchenPlan(key));
       } else {
         const img = new Image();
         img.src = photos + kitchen.images[0][0];
