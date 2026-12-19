@@ -285,6 +285,19 @@ figcaption, .type { font-size: 12px; color: #68655e; margin-top: 12px; }
 .studio p, .story, #explain { max-width: 51ch; font-size: clamp(14px,1.08vw,18px); line-height: 1.75; margin-top: 1.3em; color: #534e48; }
 .studio p { margin-top: 1em; max-width: 48ch; line-height: 1.65; text-wrap: pretty; }
 .studio strong { color: #a14a00; font-weight: 700; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  @media screen and (forced-colors: none) {
+    .studio strong {
+      background-image: linear-gradient(105deg, #ba230e, #d43d09 30%, #ac6800 58%, #d43d09 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .studio strong::selection { color: white; background: #853700; }
+  }
+}
 .studio button { margin-top: 25px; }
 .studio p a { color: #85430c; text-decoration: underline; text-underline-offset: .2em; }
 footer { background: var(--ink); color: white; }
