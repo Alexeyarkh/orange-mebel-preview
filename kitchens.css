@@ -109,7 +109,7 @@ details { position: relative; }
   justify-content: space-between; padding: 12px; border: 1px solid #211f1b24;
   border-radius: 8px; background: white; overflow: hidden;
 }
-.submenu a:has(img) { display: block; }
+.submenu a:has(img) { display: block; grid-column: 1 / -1; }
 .submenu img { width: calc(100% + 24px); height: 110px; margin: -12px -12px 12px; }
 .submenu button { background: #ffe9d2; }
 header .submenu > :is(:hover,:focus-visible) { border-color: #de7313; color: #8c4100; }

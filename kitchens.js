@@ -38,18 +38,6 @@ const kitchens = [
     ]
   },
   {
-    id: 'ivory', title: 'Светлая классика', style: 'classic',
-    tone: 'Светлые оттенки', layout: 'Угловая',
-    type: 'Классическая кухня · Визуализация',
-    story: 'В этом эскизе рабочая поверхность продолжается под окном. У светлых фасадов тонкая рамка, а у витрины справа тёмный контур. Вечером полки и фартук освещает тёплая подсветка.',
-    focus: '58% 50%',
-    finishes: [['Рамочные фасады', 34, 40], ['Рисунок камня', 41, 55], ['Витрина с подсветкой', 93, 38]],
-    images: [
-      ['photo-81fe72b407ef.webp', 'Визуализация'],
-      ['photo-81fe72b407ef.webp', 'Рамка фасада', '32% 30%']
-    ]
-  },
-  {
     id: 'pine', title: 'Хвойный зелёный', style: 'modern',
     tone: 'Зелёные оттенки', layout: 'Угловая',
     type: 'Угловая кухня с витриной',
@@ -63,18 +51,6 @@ const kitchens = [
       ['photo-dd22b64db847.webp', 'Ниша для питомца'],
       ['photo-a11f61bb501f.webp', 'Варочная панель'],
       ['photo-fe1e915962be.webp', 'Вид к окну']
-    ]
-  },
-  {
-    id: 'linen', title: 'Лён и дерево', style: 'modern',
-    tone: 'Дерево', layout: 'Прямая',
-    type: 'Современная прямая кухня',
-    story: 'Две высокие секции с рисунком дерева обрамляют светлую рабочую зону. Мойка и варочная панель расположены в один ряд. Между ними осталось место для нарезки продуктов.',
-    focus: '52% 50%',
-    finishes: [['Светлые фасады', 48, 33], ['Древесный рисунок', 74, 32], ['Тёмные акценты', 72, 64]],
-    images: [
-      ['photo-c56d4aee07aa.webp', 'Общий вид'],
-      ['photo-c56d4aee07aa.webp', 'Рабочая зона', '53% 68%']
     ]
   },
   {
@@ -350,14 +326,12 @@ document.addEventListener('keydown', event => {
 window.addEventListener('scroll', updateHeader, { passive: true });
 
 // The order of the film is independent from the gallery filters and sorting.
-const chapters = ['wood', 'island', 'ivory', 'lagoon', 'linen', 'stone']
+const chapters = ['wood', 'island', 'lagoon', 'stone']
   .map(id => kitchens.find(kitchen => kitchen.id === id));
 const framing = [
   { cut: 5.2, wide: '77%', detail: '28%' },
   { cut: 4.4, wide: '67%', detail: '58%' },
-  { cut: 4.8, wide: '40%', detail: '49%' },
   { cut: 8, wide: '66%' },
-  { cut: 8, wide: '55%' },
   { cut: 8, wide: '66%' }
 ];
 const seconds = 8;
@@ -480,10 +454,6 @@ function fillPortfolio() {
     fillSamples(card.querySelector('.samples'), kitchen);
     grid.append(card);
   }
-  for (const link of document.querySelectorAll('.filters a')) {
-    if (link.hash === portfolioHash) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  }
 }
 
 function picture([file, label, focus]) {
@@ -517,7 +487,7 @@ function displayKitchen(kitchen) {
   select('.type').textContent = kitchen.type;
   select('.story').textContent = kitchen.story;
   select('#back').href = portfolioHash;
-  select('#back').textContent = '← ' + ({projects:'Наши работы', modern:'Современные кухни', classic:'Классические кухни'})[filter];
+  select('#back').textContent = '← ' + ({projects:'Наши работы', modern:'Современные кухни'})[filter];
   const strip = select('.strip');
   strip.replaceChildren();
   kitchen.images.forEach((image, i) => {
@@ -554,8 +524,7 @@ document.addEventListener('keydown', event => {
 
 const homeTitle = document.title;
 const categories = {
-  modern: ['Современные кухни', 'photo-8cc2a88a7ca9.webp'],
-  classic: ['Классические кухни', 'photo-81fe72b407ef.webp']
+  modern: ['Современные кухни', 'photo-8cc2a88a7ca9.webp']
 };
 
 function route() {
@@ -578,7 +547,7 @@ function route() {
     window.scrollTo(0, 0);
   } else {
     const category = Object.hasOwn(categories, hash);
-    const inlineStyle = /^projects\/(modern|classic)$/.exec(hash)?.[1];
+    const inlineStyle = /^projects\/(modern)$/.exec(hash)?.[1];
     filter = category ? hash : inlineStyle || 'projects';
     portfolioHash = category || inlineStyle ? location.hash : '#projects';
     home.classList.toggle('category', category);
@@ -616,9 +585,9 @@ document.addEventListener('click', event => {
 });
 
 const questions = [
-  {title:'Где будет ваша кухня?', choices:[['В частном доме','island'],['В квартире','linen']]},
+  {title:'Где будет ваша кухня?', choices:[['В частном доме','island'],['В квартире','lagoon']]},
   {title:'Какая планировка вам подходит?', choices:[['Линейная','line'],['Параллельная','parallel'],['Угловая','corner'],['П-образная','u'],['С островом','isle']]},
-  {title:'Какой интерьер вам ближе?', choices:[['Дерево и графит','wood'],['Светлая классика','ivory'],['Мягкий зелёный','sage'],['Лаконичный светлый','milk']]}
+  {title:'Какой интерьер вам ближе?', choices:[['Дерево и графит','wood'],['Тёмные фасады','midnight'],['Мягкий зелёный','sage'],['Лаконичный светлый','milk']]}
 ];
 const answers = [];
 let quizStep = 0;
