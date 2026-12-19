@@ -326,7 +326,6 @@ function fillPortfolio() {
       <a href="#kitchen/${kitchen.id}">
         <div class="cover">
           <img loading="lazy" alt="" src="${photos + kitchen.images[0][0]}" style="object-position:${kitchen.focus}">
-          <span aria-hidden="true">↗</span>
         </div>
         <div class="caption">
           <h3>${kitchen.title}</h3>
