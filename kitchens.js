@@ -358,15 +358,33 @@ let currentPhoto = 0;
 let filter = 'projects';
 let portfolioHash = '#projects';
 const connection = navigator.connection;
-const slowNetwork = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) || connection?.downlink < 2.5;
+const slowNetwork = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
 let wantsPlayback = !reducedMotion.matches && !connection?.saveData;
 let filmVisible = false;
 
 function loadFilm() {
   if (movie.hasAttribute('src')) return;
-  const width = slowNetwork ? 960 : (innerWidth <= 1280 || connection?.downlink < 5 ? 1280 : 1920);
-  movie.src = 'hero-03-' + width + '.mp4';
+  const portrait = movie.clientWidth / movie.clientHeight < 0.8;
+  const pixels = Math.max(movie.clientWidth, movie.clientHeight * 16 / 9) * devicePixelRatio;
+  const highDensity = pixels > 2000 && !matchMedia('(pointer: coarse)').matches;
+  const variant = portrait ? 'portrait' : highDensity ? '4k' : 'hd';
+  movie.src = slowNetwork ? 'hero-03-1280.mp4' : 'hero-04-' + variant + '.mp4';
 }
+
+let stallTimer;
+function lighterFilm() {
+  clearTimeout(stallTimer);
+  if (!movie.src || movie.src.endsWith('hero-03-960.mp4')) {
+    updatePlayback();
+    return;
+  }
+  const time = movie.currentTime;
+  movie.src = movie.src.endsWith('hero-04-4k.mp4') ? 'hero-04-hd.mp4'
+    : movie.src.includes('hero-04-') ? 'hero-03-1280.mp4' : 'hero-03-960.mp4';
+  movie.currentTime = time;
+  syncVideo();
+}
+
 select('.skip').onclick = () => (home.hidden ? project : home).focus();
 
 function updateHeader() {
@@ -414,7 +432,7 @@ const tracks = chapters.map(({ kitchen }, index) => {
 function showChapter(time) {
   const index = chapterAt(time);
   const { kitchen, cut, wide, detail } = chapters[index];
-  movie.style.setProperty('--focus', (time < cut ? wide : detail) + '%');
+  movie.style.setProperty('--focus', movie.src.endsWith('-portrait.mp4') ? '50%' : (time < cut ? wide : detail) + '%');
   if (featured.dataset.chapter !== kitchen.id) {
     featured.dataset.chapter = kitchen.id;
     featured.href = '#kitchen/' + kitchen.id;
@@ -460,15 +478,16 @@ play.onclick = () => {
 select('.film .prev').onclick = () => jumpTo(chapterAt(movie.currentTime) - 1);
 select('.film .next').onclick = () => jumpTo(chapterAt(movie.currentTime) + 1);
 movie.addEventListener('timeupdate', () => showChapter(movie.currentTime));
-movie.addEventListener('error', () => {
-  if (!movie.src || movie.src.endsWith('hero-03-960.mp4')) {
-    updatePlayback();
-    return;
-  }
-  movie.src = 'hero-03-960.mp4';
-  showChapter(0);
-  syncVideo();
+movie.addEventListener('error', lighterFilm);
+movie.addEventListener('waiting', () => {
+  clearTimeout(stallTimer);
+  if (!movie.seeking) stallTimer = setTimeout(() => {
+    if (!movie.paused && movie.readyState < 3) lighterFilm();
+  }, 4000);
 });
+for (const event of ['playing', 'pause', 'seeking']) {
+  movie.addEventListener(event, () => clearTimeout(stallTimer));
+}
 movie.addEventListener('play', updatePlayback);
 movie.addEventListener('pause', updatePlayback);
 document.addEventListener('visibilitychange', syncVideo);
