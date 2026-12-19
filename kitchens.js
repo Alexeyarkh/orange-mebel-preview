@@ -357,8 +357,16 @@ let activeKitchen;
 let currentPhoto = 0;
 let filter = 'projects';
 let portfolioHash = '#projects';
-let wantsPlayback = !reducedMotion.matches;
-let filmVisible = true;
+const connection = navigator.connection;
+const slowNetwork = connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) || connection?.downlink < 2.5;
+let wantsPlayback = !reducedMotion.matches && !connection?.saveData;
+let filmVisible = false;
+
+function loadFilm() {
+  if (movie.hasAttribute('src')) return;
+  const width = slowNetwork ? 960 : (innerWidth <= 1280 || connection?.downlink < 5 ? 1280 : 1920);
+  movie.src = 'hero-03-' + width + '.mp4';
+}
 select('.skip').onclick = () => (home.hidden ? project : home).focus();
 
 function updateHeader() {
@@ -381,16 +389,21 @@ document.addEventListener('keydown', event => {
 window.addEventListener('scroll', updateHeader, { passive: true });
 
 // The order of the film is independent from the gallery filters and sorting.
-const chapters = ['wood', 'island', 'lagoon', 'stone']
-  .map(id => kitchens.find(kitchen => kitchen.id === id));
-const framing = [
-  { cut: 5.2, wide: '77%', detail: '28%' },
-  { cut: 4.4, wide: '67%', detail: '58%' },
-  { cut: 8, wide: '66%' },
-  { cut: 8, wide: '66%' }
-];
-const seconds = 8;
-const tracks = chapters.map((kitchen, index) => {
+// Times in seconds from the start of the 24-second edit. Focus is for portrait screens.
+const chapters = [
+  ['island',   0,    2,    67, 72],
+  ['lagoon',   4,    6,    57, 39],
+  ['midnight', 8,    10.2, 55, 55],
+  ['dawn',     12.2, 14.3, 54, 64],
+  ['gold',     16.2, 18.4, 58, 67],
+  ['wood',     20.2, 22.3, 54, 52]
+].map(([id, start, cut, wide, detail]) => ({
+  kitchen: kitchens.find(k => k.id === id), start, cut, wide, detail
+}));
+function chapterAt(time) {
+  return chapters.reduce((current, chapter, i) => time >= chapter.start ? i : current, 0);
+}
+const tracks = chapters.map(({ kitchen }, index) => {
   const track = document.createElement('button');
   track.setAttribute('aria-label', kitchen.title);
   track.onclick = () => jumpTo(index);
@@ -399,10 +412,9 @@ const tracks = chapters.map((kitchen, index) => {
 });
 
 function showChapter(time) {
-  const index = Math.min(Math.floor(time / seconds), chapters.length - 1);
-  const kitchen = chapters[index];
-  const frame = framing[index];
-  movie.style.setProperty('--focus', time % seconds < frame.cut ? frame.wide : frame.detail);
+  const index = chapterAt(time);
+  const { kitchen, cut, wide, detail } = chapters[index];
+  movie.style.setProperty('--focus', (time < cut ? wide : detail) + '%');
   if (featured.dataset.chapter !== kitchen.id) {
     featured.dataset.chapter = kitchen.id;
     featured.href = '#kitchen/' + kitchen.id;
@@ -410,20 +422,25 @@ function showChapter(time) {
     fillSamples(select('.film .samples'), kitchen);
   }
   tracks.forEach((button, i) => {
-    const progress = Math.min(1, Math.max(0, time / seconds - i));
+    const start = chapters[i].start;
+    const end = chapters[i + 1]?.start ?? 24;
+    const progress = Math.min(1, Math.max(0, (time - start) / (end - start)));
     button.style.setProperty('--progress', progress * 100 + '%');
     button.setAttribute('aria-pressed', i === index);
   });
 }
 
 function jumpTo(index) {
-  const time = ((index + chapters.length) % chapters.length) * seconds + 0.65;
+  const time = chapters[(index + chapters.length) % chapters.length].start;
+  movie.preload = 'metadata';
+  loadFilm();
   movie.currentTime = time;
   showChapter(time);
 }
 
 function syncVideo() {
   if (!home.hidden && collection.hidden && filmVisible && !document.querySelector('dialog[open]') && !document.hidden && wantsPlayback) {
+    loadFilm();
     movie.play().catch(() => {});
   } else {
     movie.pause();
@@ -437,11 +454,21 @@ function updatePlayback() {
 
 play.onclick = () => {
   wantsPlayback = movie.paused;
+  if (movie.error) movie.load();
   syncVideo();
 };
-select('.film .prev').onclick = () => jumpTo(Math.floor(movie.currentTime / seconds) - 1);
-select('.film .next').onclick = () => jumpTo(Math.floor(movie.currentTime / seconds) + 1);
+select('.film .prev').onclick = () => jumpTo(chapterAt(movie.currentTime) - 1);
+select('.film .next').onclick = () => jumpTo(chapterAt(movie.currentTime) + 1);
 movie.addEventListener('timeupdate', () => showChapter(movie.currentTime));
+movie.addEventListener('error', () => {
+  if (!movie.src || movie.src.endsWith('hero-03-960.mp4')) {
+    updatePlayback();
+    return;
+  }
+  movie.src = 'hero-03-960.mp4';
+  showChapter(0);
+  syncVideo();
+});
 movie.addEventListener('play', updatePlayback);
 movie.addEventListener('pause', updatePlayback);
 document.addEventListener('visibilitychange', syncVideo);
