@@ -284,6 +284,7 @@ header :is(a,summary,button):hover, footer :is(a,button):hover { color: var(--or
 figcaption, .type { font-size: 12px; color: #68655e; margin-top: 12px; }
 .studio p, .story, #explain { max-width: 51ch; font-size: clamp(14px,1.08vw,18px); line-height: 1.75; margin-top: 1.3em; color: #534e48; }
 .studio p { margin-top: 1em; max-width: 48ch; line-height: 1.65; text-wrap: pretty; }
+.studio strong { color: #a14a00; font-weight: 700; }
 .studio button { margin-top: 25px; }
 .studio p a { color: #85430c; text-decoration: underline; text-underline-offset: .2em; }
 footer { background: var(--ink); color: white; }
