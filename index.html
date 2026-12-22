@@ -7,8 +7,8 @@
   <link rel="preload" as="image" href="hero-04.webp" fetchpriority="high">
   <title>Макет | Кухни на заказ в Твери | ОРАНЖ Мебель</title>
   <meta name="description" content="Современные и классические кухни ОРАНЖ Мебель в Твери. Посмотрите проекты, получите каталог или обсудите расчёт кухни с дизайнером.">
-  <link rel="stylesheet" href="kitchens.css?v=welcome21b">
-  <script src="kitchens.js?v=welcome21" defer></script>
+  <link rel="stylesheet" href="kitchens.css?v=showroom22">
+  <script src="kitchens.js?v=showroom22" defer></script>
   <script src="preferences.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -72,17 +72,23 @@
         <h2 id="projects-title">Наши работы</h2>
       </div>
       <div class="grid"></div>
-      <div class="price-line"><button class="primary price" data-lead="estimate">Рассчитать стоимость <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
-      <section class="reviews" aria-labelledby="reviews-heading" aria-roledescription="карусель">
+      <div class="price-line">
+        <div>
+          <h3>Сколько будет стоить ваша кухня?</h3>
+          <p>Учтём планировку, размеры и выбранные материалы.</p>
+        </div>
+        <button class="primary price" data-lead="estimate">Рассчитать стоимость <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </div>
+      <section class="reviews" id="reviews" aria-labelledby="reviews-heading" aria-roledescription="карусель">
         <div class="review-heading">
           <h2 id="reviews-heading">Отзывы клиентов</h2>
           <div class="review-nav">
-            <span class="review-count"></span>
-            <button aria-label="Предыдущий отзыв" data-step="-1">↑</button>
-            <button aria-label="Следующий отзыв" data-step="1">↓</button>
+            <span class="review-count" aria-live="polite"></span>
+            <button aria-label="Предыдущий отзыв" data-step="-1">←</button>
+            <button aria-label="Следующий отзыв" data-step="1">→</button>
           </div>
         </div>
-        <div class="review-window" aria-live="polite" aria-atomic="true">
+        <div class="review-window" tabindex="0" role="group" aria-label="Отзывы клиентов. Листайте влево и вправо">
           <div class="review-track">
             <figure>
               <img src="assets/photo-effcc87013de.webp" loading="lazy" alt="Кухня у окна">
@@ -132,26 +138,26 @@
         <p class="founder-role">Основатель ОРАНЖ Мебель</p>
         <p>Первые заказы я выполнял сам. Клиенты приходили ко мне по рекомендации. Со временем я собрал команду и открыл <strong>собственное производство в&nbsp;Твери</strong>.</p>
         <p>Сегодня мы проектируем, изготавливаем и устанавливаем кухни на заказ. Для меня до сих пор лучший отзыв о нашей работе - когда вы советуете нас друзьям.</p>
-        <p>Приходите в наш шоурум по адресу <strong>г. Тверь, ул. Псковская, 7</strong> (вывеска «Кухни 🍊 Шкафы»). Покажем материалы и вместе подберём планировку для вашего дома.</p>
+        <p>Приходите в наш шоурум по адресу <strong>г. Тверь, ул. Псковская, 7</strong>. Покажем материалы и вместе подберём планировку для вашего дома.</p>
         <button class="dark" data-lead="estimate">Обсудить проект <span aria-hidden="true">↗</span></button>
       </div>
     </section>
     <section class="wrap company" id="company" aria-labelledby="company-title">
       <div class="company-copy">
         <p class="eyebrow">ОРАНЖ Мебель · Тверь</p>
-        <h2 id="company-title">От первого эскиза до установки</h2>
-        <p>Всё начинается с разговора о том, как вы живёте. Где пьёте утренний кофе? Готовите вдвоём? Собираетесь всей семьёй за одним столом? Так мы понимаем, что важно предусмотреть в вашей кухне.</p>
+        <h2 id="company-title">Кухня в вашем ритме</h2>
+        <p>В проекте «Рассвет» мы продолжили столешницу вдоль окна и превратили её в обеденный стол. Утром здесь можно пить кофе в первых лучах солнца, а вечером - сидеть рядом с тем, кто готовит ужин. Такие детали мы придумываем вместе с вами.</p>
         <details open>
-          <summary>Проектируем под вашу комнату</summary>
-          <p>Расставляем технику и шкафы на плане, проверяем проходы и открывание дверец. Так ещё до заказа можно понять, поместится ли остров и удобно ли будет пользоваться ящиками.</p>
+          <summary>Место для ваших привычек</summary>
+          <p>Если вы любите печь, оставим длинную столешницу для раскатки теста и предусмотрим рядом глубокий ящик для форм. Если часто готовите вдвоём, спланируем две рабочие зоны, чтобы у каждого было своё место.</p>
         </details>
         <details>
-          <summary>Подбираем материалы в шоуруме</summary>
-          <p>Прикладываем образцы фасадов к столешнице, сравниваем оттенки и фактуры. Вы сможете увидеть сочетание вживую и выбрать то, которое хочется видеть дома каждый день.</p>
+          <summary>Фактуры, цвет и свет</summary>
+          <p>В шоуруме соберём палитру вашей кухни из настоящих образцов. Покажем, как боковой свет подчёркивает рельеф фасадов и как меняется оттенок столешницы рядом с тёплым деревом.</p>
         </details>
         <details>
-          <summary>Изготавливаем в Твери и устанавливаем</summary>
-          <p>По согласованному проекту делаем мебель на собственном производстве в Твери. Затем наша команда собирает и устанавливает кухню у вас дома.</p>
+          <summary>Собственное производство в Твери</summary>
+          <p>Изготовим кухню по размерам вашего помещения и установим её у вас дома. При сборке выровняем фасады, отрегулируем петли и проверим, как открывается каждый ящик.</p>
         </details>
       </div>
       <figure>
@@ -234,10 +240,19 @@
       <div>
         <h2 id="route-title">Как добраться до ОРАНЖ Мебель</h2>
         <p>Тверь, ул. Псковская, 7</p>
-        <p>Ищите вывеску «Кухни 🍊 Шкафы»</p>
+        <p>Вывеска с апельсином над витриной. Вход справа от витрины.</p>
         <a class="primary" href="https://yandex.ru/maps/?rtext=~56.8134%2C35.8979&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут ↗</a>
         <a href="https://yandex.ru/maps/org/orange_mebel/119756005889/panorama/" target="_blank" rel="noopener">Посмотреть панораму ↗</a>
       </div>
+      <button class="entrance" aria-haspopup="dialog" aria-controls="street">
+        <img loading="lazy" src="assets/photo-c84bc94476cc.webp" alt="Вывеска с апельсином и вход в шоурум">
+        <svg viewBox="0 0 1672 941" aria-hidden="true">
+          <path d="M710 255 L1442 113 V882 L710 737 Z"/>
+          <rect x="1152" y="430" width="240" height="98" rx="49"/>
+          <text x="1272" y="497">Вход</text>
+        </svg>
+        <span>Вид с улицы ↗</span>
+      </button>
       <iframe title="Шоурум ОРАНЖ Мебель на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=119756005889&amp;ol=biz&amp;z=17" allowfullscreen></iframe>
     </section>
     <div class="wrap baseline">
@@ -247,6 +262,17 @@
       <a href="#top">Наверх ↑</a>
     </div>
   </footer>
+  <dialog id="street" aria-label="Вход в шоурум на Псковской, 7">
+    <button class="close" aria-label="Закрыть"></button>
+    <div class="street-view">
+      <img loading="lazy" src="assets/photo-c06dba11f2c8.webp" alt="Дорожка к шоуруму на первом этаже дома. Вход справа от вывески с апельсином">
+      <svg viewBox="0 0 975 1280" aria-hidden="true">
+        <path d="M618 595 L879 535 V881 L618 811 Z"/>
+        <rect x="766" y="693" width="110" height="55" rx="27"/>
+        <text x="821" y="731" style="font-size:30px">Вход</text>
+      </svg>
+    </div>
+  </dialog>
   <dialog id="finish" aria-labelledby="finish-title">
     <button class="close" aria-label="Закрыть"></button>
     <div class="enlargement"></div>
@@ -308,7 +334,7 @@
         <label>Телефон<input name="tel" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
       </div>
       <fieldset id="channel">
-        <legend>Способ связи</legend>
+        <legend>Как с вами связаться?</legend>
         <div class="channels">
           <label><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
           <label><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
