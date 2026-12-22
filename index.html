@@ -8,7 +8,7 @@
   <title>Макет | Кухни на заказ в Твери | ОРАНЖ Мебель</title>
   <meta name="description" content="Современные и классические кухни ОРАНЖ Мебель в Твери. Посмотрите проекты, получите каталог или обсудите расчёт кухни с дизайнером.">
   <link rel="stylesheet" href="kitchens.css?v=offer24">
-  <script src="kitchens.js?v=offer24" defer></script>
+  <script src="kitchens.js?v=offer24mail" defer></script>
   <script src="preferences.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -336,6 +336,9 @@
         <label>Имя<input name="name" placeholder="Ваше имя" autocomplete="given-name" required pattern=".*\S.*"></label>
         <label>Телефон<input name="tel" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
       </div>
+      <label id="offer-email" hidden>Электронная почта (необязательно)
+        <input type="email" name="email" autocomplete="email" placeholder="name@example.ru" disabled>
+      </label>
       <fieldset id="channel">
         <legend>Как с вами связаться?</legend>
         <div class="channels">

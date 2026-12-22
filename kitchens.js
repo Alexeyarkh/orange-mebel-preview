@@ -993,6 +993,8 @@ function openLead(kind, kitchen = activeKitchen, preferences = []) {
   form.reset();
   tel.setCustomValidity('');
   form.dataset.kind = kind;
+  select('#offer-email').hidden = kind !== 'offer';
+  form.elements.email.disabled = kind !== 'offer';
   form.dataset.project = kitchen?.id || '';
   form.dataset.source = preferences.length ? 'quiz' : location.hash || 'home';
   form.elements.comment.value = preferences.slice(0, 2).join(' · ');
