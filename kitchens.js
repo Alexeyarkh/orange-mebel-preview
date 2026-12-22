@@ -535,9 +535,35 @@ function showFinish(kitchen, index) {
 }
 finish.onclose = syncVideo;
 
+const reviewBlock = select('.reviews');
+const priceLine = select('.price-line');
+const reviewTrack = select('.review-track');
+const reviewSlides = [...reviewTrack.children];
+let reviewIndex = 0;
+function changeReview(step) {
+  const count = reviewSlides.length;
+  reviewIndex = (reviewIndex + step + count) % count;
+  reviewTrack.style.transform = 'translateY(-' + reviewIndex * 100 + '%)';
+  reviewSlides.forEach((slide, i) => slide.setAttribute('aria-hidden', i !== reviewIndex));
+  select('.review-count').textContent = (reviewIndex + 1) + ' / ' + count;
+}
+changeReview(0);
+reviewBlock.querySelectorAll('[data-step]').forEach(button => {
+  button.onclick = () => changeReview(Number(button.dataset.step));
+});
+let touchStart;
+reviewTrack.addEventListener('touchstart', event => {
+  touchStart = event.touches[0].clientY;
+}, { passive: true });
+reviewTrack.addEventListener('touchend', event => {
+  const distance = touchStart - event.changedTouches[0].clientY;
+  if (Math.abs(distance) > 50) changeReview(Math.sign(distance));
+}, { passive: true });
+
 function fillPortfolio() {
   const grid = select('.grid');
   grid.replaceChildren();
+  let shown = 0;
   for (const kitchen of kitchens) {
     if (filter !== 'projects' && kitchen.style !== filter) continue;
     const card = document.createElement('article');
@@ -554,6 +580,9 @@ function fillPortfolio() {
       <div class="samples" role="group" aria-label="Отделка кухни «${kitchen.title}»"></div>`;
     fillSamples(card.querySelector('.samples'), kitchen);
     grid.append(card);
+    shown++;
+    if (filter === 'projects' && shown === 6) grid.append(priceLine);
+    if (filter === 'projects' && shown === 12) grid.append(reviewBlock);
   }
 }
 
@@ -629,6 +658,7 @@ const categories = {
 };
 
 function route() {
+  highestScroll = 0;
   const hash = location.hash.slice(1);
   const backToGrid = activeKitchen && location.hash === portfolioHash;
   activeKitchen = kitchens.find(k => 'kitchen/' + k.id === hash);
@@ -638,6 +668,8 @@ function route() {
   if (finish.open) finish.close();
   if (quiz.open) quiz.close();
   if (lead.open) lead.close();
+  if (welcome.open) welcome.close();
+  if (parting.open) parting.close();
   if (activeKitchen) {
     if (filter !== activeKitchen.style) {
       filter = 'projects';
@@ -686,9 +718,9 @@ document.addEventListener('click', event => {
 });
 
 const questions = [
-  {title:'Где будет ваша кухня?', choices:[['В частном доме','island'],['В квартире','lagoon']]},
+  {title:'Куда для вас изготовить кухню?', choices:[['В частный дом','island'],['В квартиру','lagoon']]},
   {title:'Какая планировка вам подходит?', choices:[['Линейная','line'],['Параллельная','parallel'],['Угловая','corner'],['П-образная','u'],['С островом','isle']]},
-  {title:'Какой интерьер вам ближе?', choices:[['Дерево и графит','wood'],['Тёмные фасады','midnight'],['Мягкий зелёный','sage'],['Лаконичный светлый','milk']]}
+  {title:'Какой стиль вам нравится?', choices:[['Дерево и графит','wood'],['Тёмные фасады','midnight'],['Мягкий зелёный','sage'],['Лаконичный светлый','milk']]}
 ];
 const answers = [];
 let quizStep = 0;
@@ -830,7 +862,6 @@ select('#start-quiz').onclick = () => {
   quizStep = 0;
   answers.length = 0;
   contact.reset();
-  showQuizFiles();
   contact.elements.phone.setCustomValidity('');
   quiz.showModal();
   paintQuiz();
@@ -845,6 +876,7 @@ contact.onsubmit = event => {
     phone.reportValidity();
     return;
   }
+  giftShown = true;
   contact.hidden = previous.hidden = true;
   select('#question').textContent = 'Демонстрационная заявка заполнена';
   select('.step').textContent = answers.join(' · ');
@@ -921,36 +953,15 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) resu
 
 // Local preview only. No request or file upload leaves the browser.
 const leads = {
+  founder: ['Предложение от Юрия Архипенкова', 'Куда отправить вам условия спецпредложения?', 'Получить предложение'],
+  gift: ['Выберите гарантированный подарок', 'Оставьте контакты, чтобы обсудить выбранный подарок с дизайнером.', 'Получить подарок'],
   catalog: ['Каталог кухонь', 'Куда прислать каталог?', 'Получить каталог'],
-  estimate: ['Расчёт кухни', 'Укажите размеры или приложите фото. Если плана пока нет, обсудим детали с вами.', 'Запросить расчёт'],
+  estimate: ['Расчёт стоимости', 'Оставьте контакты. Если уже знаете размеры кухни, укажите их ниже.', 'Запросить расчёт'],
+  consult: ['Получить консультацию', 'Оставьте свои контакты и выберите удобный способ связи.', 'Получить консультацию'],
   offer: ['Предложение месяца', 'Куда прислать условия предложения?', 'Узнать условия']
 };
 const form = lead.querySelector('form');
 const tel = form.elements.tel;
-const showFiles = () => renderFiles(form.elements.plan);
-const showQuizFiles = () => renderFiles(contact.elements.attachments);
-function renderFiles(plan) {
-  const files = plan.form.querySelector('.files');
-  files.replaceChildren();
-  for (const file of plan.files) {
-    const item = document.createElement('span');
-    item.textContent = file.name;
-    files.append(item);
-  }
-  if (plan.files.length) {
-    const reset = document.createElement('button');
-    reset.type = 'button';
-    reset.textContent = 'Отменить выбор';
-    reset.onclick = () => {
-      plan.value = '';
-      renderFiles(plan);
-      plan.focus();
-    };
-    files.append(reset);
-  }
-}
-form.elements.plan.onchange = showFiles;
-contact.elements.attachments.onchange = showQuizFiles;
 function openLead(kind, kitchen = activeKitchen, preferences = []) {
   if (kind === 'offer') startOffer();
   select('#offer-clock').hidden = kind !== 'offer';
@@ -963,15 +974,17 @@ function openLead(kind, kitchen = activeKitchen, preferences = []) {
   form.dataset.source = preferences.length ? 'quiz' : location.hash || 'home';
   form.elements.comment.value = preferences.slice(0, 2).join(' · ');
   form.elements.layout.value = preferences[2] || kitchen?.layout || 'Пока не знаю';
-  showFiles();
   form.hidden = false;
   select('#done').hidden = true;
   select('#lead-title').textContent = title;
   select('#explain').textContent = kitchen && estimate
-    ? 'За основу возьмём проект «' + kitchen.title + '». Укажите размеры комнаты или приложите план.'
+    ? 'За основу возьмём проект «' + kitchen.title + '». Если знаете размеры кухни, укажите их ниже.'
     : text;
-  select('#by-phone').hidden = !estimate;
-  select('#by-phone input').disabled = !estimate;
+  select('#gift-options').hidden = kind !== 'gift';
+  select('#gift-options').disabled = kind !== 'gift';
+  const allowCall = estimate || ['consult', 'gift', 'founder'].includes(kind);
+  select('#by-phone').hidden = !allowCall;
+  select('#by-phone input').disabled = !allowCall;
   select('#details').hidden = !estimate;
   select('#details').disabled = !estimate;
   const arrow = document.createElement('span');
@@ -985,6 +998,8 @@ function openLead(kind, kitchen = activeKitchen, preferences = []) {
 }
 for (const button of document.querySelectorAll('[data-lead]')) {
   button.onclick = () => {
+    if (welcome.open) welcome.close();
+    if (parting.open) parting.close();
     openLead(button.dataset.lead);
     if (button.dataset.contact) form.elements.channel.value = button.dataset.contact;
   };
@@ -998,6 +1013,7 @@ form.onsubmit = event => {
     tel.reportValidity();
     return;
   }
+  giftShown = true;
   form.hidden = true;
   select('#offer-clock').hidden = true;
   select('#lead-title').textContent = 'Форма заполнена';
@@ -1008,11 +1024,124 @@ form.onsubmit = event => {
 select('#done').onclick = () => lead.close();
 lead.onclose = () => {
   form.reset();
-  showFiles();
   if (location.hash === '#estimate') history.replaceState(null, '', location.pathname + location.search);
   syncVideo();
 };
-for (const dialog of [lead, viewer, finish, quiz]) {
+const welcomeCard = select('#welcome-card');
+const welcome = select('#welcome');
+const parting = select('#parting');
+const greeting = select('#welcome-preview video');
+let scrolled = false;
+let welcomeDue = false;
+let remainingView = 75000;
+let viewStarted;
+let welcomeTimer;
+let highestScroll = 0;
+let giftShown = false;
+let dismissed = false;
+try {
+  dismissed = sessionStorage.getItem('orange.welcomeClosed') === '1';
+  giftShown = sessionStorage.getItem('orange.giftShown') === '1';
+} catch {}
+
+function promoAllowed() {
+  return !document.hidden && !document.querySelector('dialog[open]') && !header.classList.contains('open') && !products.open;
+}
+
+function updateWelcome() {
+  if (welcome.open) {
+    if (document.hidden) greeting.pause();
+    return;
+  }
+  const show = welcomeDue && scrolled && !dismissed && promoAllowed() &&
+    !document.querySelector('.cookie-notice:not([hidden])');
+  welcomeCard.hidden = !show;
+  if (!show || reducedMotion.matches || connection?.saveData) {
+    greeting.pause();
+  } else if (greeting.dataset.video && greeting.paused) {
+    if (!greeting.hasAttribute('src')) greeting.src = greeting.dataset.video;
+    greeting.play().catch(() => {});
+  }
+}
+
+function dismissWelcome() {
+  dismissed = true;
+  try { sessionStorage.setItem('orange.welcomeClosed', '1'); } catch {}
+  updateWelcome();
+}
+select('#welcome-card .close').onclick = dismissWelcome;
+select('#welcome-open').onclick = () => {
+  welcomeCard.hidden = true;
+  select('#welcome-media').append(greeting);
+  welcome.showModal();
+  syncVideo();
+  if (greeting.dataset.video) {
+    if (!greeting.hasAttribute('src')) greeting.src = greeting.dataset.video;
+    greeting.controls = true;
+    greeting.loop = false;
+    greeting.currentTime = 0;
+    greeting.muted = false;
+    greeting.play().catch(() => {});
+  }
+};
+welcome.onclose = () => {
+  greeting.pause();
+  greeting.muted = true;
+  greeting.controls = false;
+  greeting.loop = true;
+  select('#welcome-preview').append(greeting);
+  dismissWelcome();
+  syncVideo();
+};
+
+function showGift() {
+  if (giftShown || !promoAllowed() || performance.now() < 8000) return;
+  giftShown = true;
+  try { sessionStorage.setItem('orange.giftShown', '1'); } catch {}
+  parting.showModal();
+  syncVideo();
+}
+select('#parting-close').onclick = () => parting.close();
+parting.onclose = syncVideo;
+document.documentElement.addEventListener('mouseleave', event => {
+  if (event.clientY <= 0 && matchMedia('(hover:hover) and (pointer:fine)').matches) showGift();
+});
+window.addEventListener('scroll', () => {
+  highestScroll = Math.max(highestScroll, scrollY);
+  if (!scrolled && scrollY > 120) {
+    scrolled = true;
+    updateWelcome();
+  }
+  if (highestScroll > innerHeight * 2 && scrollY < 60 && matchMedia('(pointer:coarse)').matches) {
+    highestScroll = 0;
+    showGift();
+  }
+}, { passive: true });
+function countViewTime() {
+  if (document.hidden) {
+    clearTimeout(welcomeTimer);
+    if (viewStarted !== undefined) remainingView -= performance.now() - viewStarted;
+    viewStarted = undefined;
+  } else if (!dismissed && !welcomeDue && viewStarted === undefined) {
+    viewStarted = performance.now();
+    welcomeTimer = setTimeout(() => {
+      welcomeDue = true;
+      updateWelcome();
+    }, remainingView);
+  }
+  updateWelcome();
+}
+countViewTime();
+document.addEventListener('visibilitychange', countViewTime);
+const promoObserver = new MutationObserver(updateWelcome);
+for (const item of document.querySelectorAll('dialog, header, #products')) {
+  promoObserver.observe(item, { attributes:true, attributeFilter:['open','class'] });
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const notice = select('.cookie-notice');
+  if (notice) promoObserver.observe(notice, { attributes:true, attributeFilter:['hidden'] });
+});
+for (const dialog of [lead, viewer, finish, quiz, welcome, parting]) {
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.onclick = event => {
     if (event.target !== dialog) return;

@@ -7,8 +7,8 @@
   <link rel="preload" as="image" href="hero-04.webp" fetchpriority="high">
   <title>Макет | Кухни на заказ в Твери | ОРАНЖ Мебель</title>
   <meta name="description" content="Современные и классические кухни ОРАНЖ Мебель в Твери. Посмотрите проекты, получите каталог или обсудите расчёт кухни с дизайнером.">
-  <link rel="stylesheet" href="kitchens.css?v=works20">
-  <script src="kitchens.js?v=hero04" defer></script>
+  <link rel="stylesheet" href="kitchens.css?v=welcome21b">
+  <script src="kitchens.js?v=welcome21" defer></script>
   <script src="preferences.js?v=1" defer></script>
 </head>
 <body id="top">
@@ -30,7 +30,7 @@
         </details>
         <a href="#projects">Наши работы</a>
         <a href="#founder">О компании</a>
-        <a href="articles/">Статьи</a>
+        <a href="articles/">Полезное о кухнях</a>
         <a href="#contact">Контакты</a>
       </nav>
       <button class="special" data-lead="offer">
@@ -51,8 +51,8 @@
         <div class="intro-copy">
           <h1>Кухни на заказ<br>в&nbsp;Твери</h1>
           <div class="actions">
-            <button class="primary" data-lead="estimate">Рассчитать кухню <span aria-hidden="true">↗</span></button>
-            <button class="secondary" data-lead="catalog"><i class="book" aria-hidden="true"></i>Получить каталог</button>
+            <button class="primary price" data-lead="estimate">Рассчитать стоимость <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+            <button class="special month" data-lead="offer"><i class="gift" aria-hidden="true"></i>Спецпредложение месяца</button>
           </div>
         </div>
       </div>
@@ -72,7 +72,40 @@
         <h2 id="projects-title">Наши работы</h2>
       </div>
       <div class="grid"></div>
-      <button class="dark" data-lead="catalog"><i class="book" aria-hidden="true"></i>Получите каталог кухонь <span aria-hidden="true">↗</span></button>
+      <div class="price-line"><button class="primary price" data-lead="estimate">Рассчитать стоимость <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+      <section class="reviews" aria-labelledby="reviews-heading" aria-roledescription="карусель">
+        <div class="review-heading">
+          <h2 id="reviews-heading">Отзывы клиентов</h2>
+          <div class="review-nav">
+            <span class="review-count"></span>
+            <button aria-label="Предыдущий отзыв" data-step="-1">↑</button>
+            <button aria-label="Следующий отзыв" data-step="1">↓</button>
+          </div>
+        </div>
+        <div class="review-window" aria-live="polite" aria-atomic="true">
+          <div class="review-track">
+            <figure>
+              <img src="assets/photo-effcc87013de.webp" loading="lazy" alt="Кухня у окна">
+              <figcaption><small>Пример отзыва</small>
+                <blockquote>Я мечтала мыть посуду у окна. Теперь там и раковина, и место, где мы с дочкой по утрам готовим завтрак.</blockquote>
+                <p>Анна · «Рассвет»</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/photo-ff439af8231d.webp" loading="lazy" alt="Кухня с подсвеченной витриной">
+              <figcaption><small>Пример отзыва</small>
+                <blockquote>Сомневались насчёт тёмных фасадов. В шоуруме посмотрели образцы при разном свете и решились. А вечером включаем только подсветку витрины.</blockquote>
+                <p>Михаил · «Полночь»</p></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/photo-73d497f2653c.webp" loading="lazy" alt="Кухня с островом">
+              <figcaption><small>Пример отзыва</small>
+                <blockquote>Думали, что остров займёт слишком много места. Дизайнер показал на плане, как откроются ящики и сколько места останется для прохода.</blockquote>
+                <p>Елена · «Светлый остров»</p></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <button class="special month" data-lead="offer"><i class="gift" aria-hidden="true"></i>Спецпредложение месяца</button>
     </section>
     <section class="offer" id="offer">
       <img loading="lazy" width="1672" height="941" src="assets/photo-8cc2a88a7ca9.webp" alt="Фактура дерева и тёмный край столешницы">
@@ -99,30 +132,32 @@
         <p class="founder-role">Основатель ОРАНЖ Мебель</p>
         <p>Первые заказы я выполнял сам. Клиенты приходили ко мне по рекомендации. Со временем я собрал команду и открыл <strong>собственное производство в&nbsp;Твери</strong>.</p>
         <p>Сегодня мы проектируем, изготавливаем и устанавливаем кухни на заказ. Для меня до сих пор лучший отзыв о нашей работе - когда вы советуете нас друзьям.</p>
-        <p>Приходите в наш <strong>шоурум на&nbsp;Псковской,&nbsp;7</strong>. Возьмите с собой план квартиры или фото кухни, которая вам нравится. Покажем материалы и вместе подберём планировку для вашего дома.</p>
+        <p>Приходите в наш шоурум по адресу <strong>г. Тверь, ул. Псковская, 7</strong> (вывеска «Кухни 🍊 Шкафы»). Покажем материалы и вместе подберём планировку для вашего дома.</p>
         <button class="dark" data-lead="estimate">Обсудить проект <span aria-hidden="true">↗</span></button>
       </div>
     </section>
-    <section class="wrap journal" id="articles" aria-labelledby="articles-title">
-      <h2 id="articles-title">Статьи</h2>
-      <div class="reading">
-        <a href="articles/layout.html">
-          <img loading="lazy" src="assets/photo-d9f1c87aaa16.webp" alt="">
-          <h3>Прямая или угловая кухня?</h3>
-          <p>Как сравнить два варианта на плане своей комнаты.</p>
-        </a>
-        <a href="articles/island.html">
-          <img loading="lazy" src="assets/photo-dc82bc7a8e38.webp" alt="">
-          <h3>Поместится ли остров?</h3>
-          <p>Проверяем проходы, места для стульев и открывание ящиков.</p>
-        </a>
-        <a href="articles/brief.html">
-          <img loading="lazy" src="assets/photo-8cc2a88a7ca9.webp" alt="">
-          <h3>Что прислать для расчёта кухни</h3>
-          <p>Какие размеры, фото и сведения о технике пригодятся дизайнеру.</p>
-        </a>
+    <section class="wrap company" id="company" aria-labelledby="company-title">
+      <div class="company-copy">
+        <p class="eyebrow">ОРАНЖ Мебель · Тверь</p>
+        <h2 id="company-title">От первого эскиза до установки</h2>
+        <p>Всё начинается с разговора о том, как вы живёте. Где пьёте утренний кофе? Готовите вдвоём? Собираетесь всей семьёй за одним столом? Так мы понимаем, что важно предусмотреть в вашей кухне.</p>
+        <details open>
+          <summary>Проектируем под вашу комнату</summary>
+          <p>Расставляем технику и шкафы на плане, проверяем проходы и открывание дверец. Так ещё до заказа можно понять, поместится ли остров и удобно ли будет пользоваться ящиками.</p>
+        </details>
+        <details>
+          <summary>Подбираем материалы в шоуруме</summary>
+          <p>Прикладываем образцы фасадов к столешнице, сравниваем оттенки и фактуры. Вы сможете увидеть сочетание вживую и выбрать то, которое хочется видеть дома каждый день.</p>
+        </details>
+        <details>
+          <summary>Изготавливаем в Твери и устанавливаем</summary>
+          <p>По согласованному проекту делаем мебель на собственном производстве в Твери. Затем наша команда собирает и устанавливает кухню у вас дома.</p>
+        </details>
       </div>
-      <a class="all-articles" href="articles/">Все статьи →</a>
+      <figure>
+        <img loading="lazy" src="assets/photo-effcc87013de.webp" alt="Светлая кухня с рабочей поверхностью у окна">
+        <figcaption><a href="#kitchen/dawn">Проект «Рассвет» ↗</a></figcaption>
+      </figure>
     </section>
   </main>
   <main id="project" tabindex="-1" hidden>
@@ -142,8 +177,8 @@
           <h1></h1>
           <div class="samples" role="group" aria-label="Отделка кухни"></div>
           <p class="story"></p>
-          <button class="primary" data-lead="estimate">Рассчитать похожую кухню <span aria-hidden="true">↗</span></button>
-          <button class="text" data-lead="catalog">Получить каталог</button>
+          <button class="primary price" data-lead="estimate">Рассчитать стоимость <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+          <button class="special month" data-lead="offer"><i class="gift" aria-hidden="true"></i>Спецпредложение месяца</button>
         </div>
       </div>
       <a id="following"></a>
@@ -165,13 +200,7 @@
       <div class="pair"><label>Имя *<input name="name" autocomplete="given-name" required pattern=".*\S.*"></label>
       <label>Телефон *<input type="tel" name="phone" autocomplete="tel" required placeholder="+7 (999) 123-45-67"></label></div>
       <label>Электронная почта<input type="email" name="email" autocomplete="email"></label>
-      <label>Сообщение<textarea name="message" rows="2"></textarea></label>
-      <label class="attach">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="m20 11-8.6 8.6a5.66 5.66 0 0 1-8-8l9.1-9.1a4 4 0 0 1 5.7 5.6l-9 9a2.25 2.25 0 0 1-3.2-3.2L14 6"/></svg>
-        <span>Приложить план или фото</span>
-        <input type="file" name="attachments" accept="image/*,.pdf" multiple>
-      </label>
-      <div class="files" aria-live="polite"></div>
+      <label>Сообщение<textarea name="message" rows="2" placeholder="Ваши пожелания (необязательно)"></textarea></label>
       <label class="quiz-consent"><input type="checkbox" required> Даю согласие на обработку данных для связи со мной</label>
       <button class="primary">Запросить дизайн-проект</button>
       <small>Макет. Данные остаются на устройстве. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></small>
@@ -185,22 +214,32 @@
         <a class="phone" href="tel:+79201840044">+7 (920) 184-00-44</a>
         <a href="https://yandex.ru/maps/org/119756005889/" target="_blank" rel="noopener">Тверь, ул. Псковская, 7 ↗</a>
       </div>
-      <div class="social">
+      <div class="social"><h2>Социальные сети Orange Мебель</h2>
         <a href="https://vk.com/orangmebel" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h4c.4 5.1 2.5 7.4 4.3 7.9V5H13v4.6c1.9-.2 3.9-2.3 4.5-4.6h3.9a10 10 0 0 1-4.6 6.6c2.2 1 4.2 3.1 5.4 6.9h-4.3c-.8-2.4-2.7-4.6-4.9-4.9v4.9C5.9 18.9 1.7 14.3 1 5Z"/></svg>ВКонтакте
         </a>
         <a href="https://t.me/orangemebeltver" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.6 20.7 3c1.1-.4 1.7.1 1.5 1.4l-3 15.4c-.2 1.3-1 1.5-2 .9l-6.1-4.5c-.8-.6-.9-1.1-.1-1.9l7-6.7c.5-.6.1-.8-.6-.4l-9.8 6.2c-.6.4-1.3.4-2.1.2L2 12.4c-1.2-.4-1.2-1.3 0-1.8Z"/></svg>Telegram
         </a>
-        <button data-lead="estimate" data-contact="MAX" aria-label="Запросить консультацию в MAX">
+        <button data-lead="consult" data-contact="MAX" aria-label="Запросить консультацию в MAX">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1-5.6 19.4c-1.5.8-3.7 1.3-4.5.5-.9-.9-.5-3.1-.3-5.3C.8 8.7 4.8 1.5 12 1.5Zm.1 4.9c-3.6 0-5.9 2.9-5.9 6.4 0 1.7.4 3.6 1.1 4.7l1.6-1a5.7 5.7 0 1 0 3.2-10.1Z"/></svg>MAX
         </button>
       </div>
       <div class="contact-actions">
-        <button data-lead="estimate">Заказать консультацию ↗</button>
-        <button data-lead="offer">Спецпредложение месяца ↗</button>
+        <button class="primary" data-lead="consult">Получить консультацию ↗</button>
+        <button class="special month" data-lead="offer"><i class="gift" aria-hidden="true"></i>Спецпредложение месяца</button>
       </div>
     </div>
+    <section class="wrap directions" aria-labelledby="route-title">
+      <div>
+        <h2 id="route-title">Как добраться до ОРАНЖ Мебель</h2>
+        <p>Тверь, ул. Псковская, 7</p>
+        <p>Ищите вывеску «Кухни 🍊 Шкафы»</p>
+        <a class="primary" href="https://yandex.ru/maps/?rtext=~56.8134%2C35.8979&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут ↗</a>
+        <a href="https://yandex.ru/maps/org/orange_mebel/119756005889/panorama/" target="_blank" rel="noopener">Посмотреть панораму ↗</a>
+      </div>
+      <iframe title="Шоурум ОРАНЖ Мебель на Яндекс Картах" loading="lazy" src="https://yandex.ru/map-widget/v1/?mode=search&amp;oid=119756005889&amp;ol=biz&amp;z=17" allowfullscreen></iframe>
+    </section>
     <div class="wrap baseline">
       <span>ОРАНЖ Мебель, Тверь</span>
       <a href="privacy.html">Политика конфиденциальности</a>
@@ -224,12 +263,46 @@
     <button class="round next" aria-label="Следующий кадр"></button>
     <p aria-live="polite"></p>
   </dialog>
+  <aside id="welcome-card" hidden aria-label="Предложение основателя">
+    <button class="close" aria-label="Скрыть обращение"></button>
+    <button id="welcome-open" aria-haspopup="dialog" aria-label="Открыть обращение Юрия Архипенкова">
+      <span id="welcome-preview">
+        <video muted playsinline loop preload="none" poster="assets/photo-8506591f53f0.webp" data-video="" aria-hidden="true"></video>
+      </span>
+      <span class="welcome-caption">Предложение<br>от Юрия ↗</span>
+    </button>
+  </aside>
+  <dialog id="welcome" aria-labelledby="welcome-name">
+    <button class="close" aria-label="Закрыть"></button>
+    <div id="welcome-media"></div>
+    <div class="welcome-copy">
+      <h2 id="welcome-name">Юрий Архипенков</h2>
+      <p>Основатель ОРАНЖ Мебель</p>
+      <p>Здравствуйте! Я подготовил для вас специальное предложение на кухню.</p>
+      <button class="primary" data-lead="founder">Получить предложение ↗</button>
+    </div>
+  </dialog>
+  <dialog id="parting" aria-labelledby="parting-title">
+    <button class="close" aria-label="Закрыть"></button>
+    <div class="gift-medal" aria-hidden="true"><i class="gift"></i></div>
+    <h2 id="parting-title">Подождите, у меня для вас ещё кое-что есть!</h2>
+    <p>Выберите один из четырёх подарков при заказе кухни.</p>
+    <button class="primary" data-lead="gift">Получить подарок ↗</button>
+    <button class="text" id="parting-close">Продолжить просмотр</button>
+  </dialog>
   <dialog id="lead" aria-labelledby="lead-title" aria-describedby="explain">
     <button class="close" aria-label="Закрыть"></button>
     <h2 id="lead-title" tabindex="-1" autofocus></h2>
     <p id="explain"></p>
     <p id="offer-clock" role="timer" hidden></p>
     <form method="dialog">
+      <fieldset id="gift-options" hidden disabled>
+        <legend>Подарок при заказе кухни · Примеры вариантов</legend>
+        <label><input type="radio" name="gift" required value="Подсветка">Подсветка рабочей зоны</label>
+        <label><input type="radio" name="gift" value="Лоток">Лоток для приборов</label>
+        <label><input type="radio" name="gift" value="Сушилка">Сушилка для посуды</label>
+        <label><input type="radio" name="gift" value="Органайзер">Органайзер для ящика</label>
+      </fieldset>
       <div class="pair">
         <label>Имя<input name="name" placeholder="Ваше имя" autocomplete="given-name" required pattern=".*\S.*"></label>
         <label>Телефон<input name="tel" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required></label>
@@ -251,13 +324,7 @@
           </select></label>
           <label>Размеры кухни<input name="size" placeholder="Например, 3 × 2,4 м"></label>
         </div>
-        <label>Пожелания<textarea name="comment" rows="2" placeholder="Какая техника нужна, что важно учесть"></textarea></label>
-        <label class="attach">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="m20 11-8.6 8.6a5.66 5.66 0 0 1-8-8l9.1-9.1a4 4 0 0 1 5.7 5.6l-9 9a2.25 2.25 0 0 1-3.2-3.2L14 6"/></svg>
-          <span>Приложить план или фото</span>
-          <input type="file" name="plan" accept="image/*,.pdf" multiple>
-        </label>
-        <div class="files" aria-live="polite"></div>
+        <label>Пожелания<textarea name="comment" rows="2" placeholder="Какая бытовая техника вам нужна?"></textarea></label>
       </fieldset>
       <button class="primary" type="submit"></button>
       <small>Макет. Данные остаются на устройстве. <a href="privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></small>
