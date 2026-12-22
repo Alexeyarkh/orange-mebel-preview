@@ -981,7 +981,7 @@ footer .primary:hover { color: var(--ink); }
   background:radial-gradient(ellipse at 90% 5%,#b96628 0%,transparent 48%),linear-gradient(145deg,#38261a,#211a15);
   border:1px solid #d7975a70;
 }
-.company-mark .company-logo { display:block; width:min(220px,65%); height:auto; object-fit:contain; border-radius:0; }
+.company-mark .company-logo { align-self:center; display:block; width:min(220px,65%); height:auto; object-fit:contain; border-radius:0; }
 .company-mark p { font-size:clamp(16px,1.45vw,28px); line-height:1.35; color:#ffd29b; margin:22px 0 6px; }
 .company-mark small { color:#f5d8ba; font:16px Arial,sans-serif; }
 .company-mark-line { width:100%; height:1px; background:#f9cb9850; margin:26px 0 14px; }
