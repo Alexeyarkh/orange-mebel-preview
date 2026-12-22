@@ -968,6 +968,7 @@ footer .primary:hover { color: var(--ink); }
 .company h2 + p, .company details p {
   font:clamp(17px,1.25vw,22px)/1.55 Arial,sans-serif; color:#534c43; margin:20px 0 28px;
 }
+.company-copy > p { font:clamp(17px,1.25vw,22px)/1.55 Arial,sans-serif; color:#534c43; margin:20px 0 28px; }
 .company details { border-top:1px solid #35271730; }
 .company summary { padding:21px 0; display:flex; align-items:center; justify-content:space-between; font-size:clamp(13px,1.1vw,18px); }
 .company summary::after { flex:none; margin-right:5px; color:#b65b09; }
@@ -980,14 +981,11 @@ footer .primary:hover { color: var(--ink); }
   background:radial-gradient(ellipse at 90% 5%,#b96628 0%,transparent 48%),linear-gradient(145deg,#38261a,#211a15);
   border:1px solid #d7975a70;
 }
-.company-mark-icon {
-  display:grid; place-items:center; width:clamp(64px,7vw,110px); aspect-ratio:1;
-  border:1px solid #ffb768; border-radius:24%; color:#ffb768; font-size:clamp(32px,4vw,65px);
-}
-.company-mark p { font-size:clamp(24px,2.5vw,48px); margin:22px 0 6px; }
+.company-mark .company-logo { display:block; width:min(220px,65%); height:auto; object-fit:contain; border-radius:0; }
+.company-mark p { font-size:clamp(16px,1.45vw,28px); line-height:1.35; color:#ffd29b; margin:22px 0 6px; }
 .company-mark small { color:#f5d8ba; font:16px Arial,sans-serif; }
 .company-mark-line { width:100%; height:1px; background:#f9cb9850; margin:26px 0 14px; }
-.company-mark > span:not(.company-mark-icon) { font:16px/1.8 Arial,sans-serif; color:#f5d8ba; }
+.company-mark > span { font:16px/1.8 Arial,sans-serif; color:#f5d8ba; }
 .company figure { position:relative; }
 .company img { height:clamp(500px,44vw,750px); border-radius:22px; }
 .company figcaption a {
