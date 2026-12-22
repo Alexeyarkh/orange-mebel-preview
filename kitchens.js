@@ -897,43 +897,49 @@ quiz.onclose = syncVideo;
 
 // Start once when the offer is actually seen. A reload must not extend it.
 const countdown = select('.countdown');
-const offerKey = 'orangeKitchen.offer.v2';
-const previousOfferKey = 'orangeKitchen.offer.v1';
-const offerWindow = 10 * 60 * 1000;
-const units = [['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
+const offerKey = 'orangeKitchen.offer.site24.v1';
+const offerWindow = 24 * 60 * 60 * 1000;
+const units = [['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
 const plurals = new Intl.PluralRules('ru');
 let deadline = 0;
 let offerTimer;
-function readDeadline(key = offerKey) {
-  try { return Number(localStorage.getItem(key)) || 0; }
-  catch {
-    try { return Number(sessionStorage.getItem(key)) || 0; }
-    catch { return 0; }
+function readDeadline() {
+  for (const storage of ['localStorage', 'sessionStorage']) {
+    try {
+      const saved = Number(window[storage].getItem(offerKey));
+      if (Number.isSafeInteger(saved) && saved > 0) return saved;
+    } catch {}
   }
+  return 0;
 }
 function startOffer() {
+  deadline = readDeadline() || deadline;
   if (!deadline) {
-    deadline = readDeadline();
-    if (!deadline) {
-      // Carry over a running countdown, but give past visitors the restored preview.
-      const previousEnd = readDeadline(previousOfferKey);
-      const now = Date.now();
-      deadline = previousEnd > now && previousEnd <= now + offerWindow
-        ? previousEnd : now + offerWindow;
-      try { localStorage.setItem(offerKey, String(deadline)); }
-      catch {
-        try { sessionStorage.setItem(offerKey, String(deadline)); } catch {}
-      }
+    deadline = Date.now() + offerWindow;
+    try { localStorage.setItem(offerKey, String(deadline)); }
+    catch {
+      try { sessionStorage.setItem(offerKey, String(deadline)); } catch {}
     }
   }
   tickOffer();
+}
+function expireOfferForm() {
+  select('#offer-clock').textContent = 'Срок предложения истёк.';
+  form.querySelector('[type=submit]').disabled = true;
 }
 function tickOffer() {
   clearTimeout(offerTimer);
   const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
   countdown.hidden = false;
-  countdown.querySelector('p').textContent = remaining ? 'До конца вашего предложения' : 'Время истекло';
-  const values = [Math.floor(remaining / 60), remaining % 60];
+  if (!remaining) {
+    countdown.hidden = true;
+    select('#offer h2').textContent = 'Предложение завершено';
+    select('.offer-note').textContent = 'Обсудите с дизайнером планировку и стоимость вашей кухни.';
+    select('#offer button').firstChild.textContent = 'Получить консультацию ';
+    if (lead.open && form.dataset.kind === 'offer' && !form.hidden) expireOfferForm();
+    return;
+  }
+  const values = [Math.floor(remaining / 3600), Math.floor(remaining / 60) % 60, remaining % 60];
   countdown.querySelectorAll('b').forEach((number, i) => {
     const value = String(values[i]).padStart(2, '0');
     if (number.textContent === value) return;
@@ -941,9 +947,9 @@ function tickOffer() {
     const plural = plurals.select(values[i]);
     number.nextElementSibling.textContent = units[i][plural === 'one' ? 0 : plural === 'few' ? 1 : 2];
   });
-  const clock = String(values[0]).padStart(2,'0') + ':' + String(values[1]).padStart(2,'0');
-  select('#offer-clock').textContent = remaining ? 'Осталось ' + clock : 'Время истекло. Уточните актуальные условия.';
-  if (remaining) offerTimer = setTimeout(tickOffer, 1000);
+  const clock = values.map(value => String(value).padStart(2, '0')).join(':');
+  select('#offer-clock').textContent = 'Осталось ' + clock;
+  offerTimer = setTimeout(tickOffer, 1000);
 }
 const offerObserver = new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting && !document.hidden) {
@@ -969,13 +975,19 @@ const leads = {
   catalog: ['Каталог кухонь', 'Куда прислать каталог?', 'Получить каталог'],
   estimate: ['Расчёт стоимости', 'Оставьте контакты. Если уже знаете размеры кухни, укажите их ниже.', 'Запросить расчёт'],
   consult: ['Получить консультацию', 'Оставьте свои контакты и выберите удобный способ связи.', 'Получить консультацию'],
-  offer: ['Предложение месяца', 'Куда прислать условия предложения?', 'Узнать условия']
+  offer: ['Спецпредложение месяца', 'Предложение доступно только по заявке на этом сайте. Укажите, куда прислать условия.', 'Получить предложение']
 };
 const form = lead.querySelector('form');
 const tel = form.elements.tel;
 function openLead(kind, kitchen = activeKitchen, preferences = []) {
-  if (kind === 'offer') startOffer();
+  if (kind === 'offer') {
+    startOffer();
+    if (Date.now() >= deadline) kind = 'expired';
+  }
+  form.querySelector('[type=submit]').disabled = false;
   select('#offer-clock').hidden = kind !== 'offer';
+  const expired = kind === 'expired';
+  if (expired) kind = 'consult';
   const [title, text, action] = leads[kind];
   const estimate = kind === 'estimate';
   form.reset();
@@ -990,7 +1002,7 @@ function openLead(kind, kitchen = activeKitchen, preferences = []) {
   select('#lead-title').textContent = title;
   select('#explain').textContent = kitchen && estimate
     ? 'За основу возьмём проект «' + kitchen.title + '». Если знаете размеры кухни, укажите их ниже.'
-    : text;
+    : expired ? 'Срок спецпредложения истёк. Вы можете оставить заявку на консультацию.' : text;
   select('#gift-options').hidden = kind !== 'gift';
   select('#gift-options').disabled = kind !== 'gift';
   const allowCall = estimate || ['consult', 'gift', 'founder'].includes(kind);
@@ -1018,6 +1030,10 @@ for (const button of document.querySelectorAll('[data-lead]')) {
 tel.oninput = () => tel.setCustomValidity('');
 form.onsubmit = event => {
   event.preventDefault();
+  if (form.dataset.kind === 'offer' && Date.now() >= deadline) {
+    expireOfferForm();
+    return;
+  }
   const phone = tel.value.replace(/[\s()+-]/g, '');
   if (!/^(?:7|8)?\d{10}$/.test(phone)) {
     tel.setCustomValidity('Проверьте номер телефона, включая код города или оператора.');
