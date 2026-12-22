@@ -897,8 +897,8 @@ quiz.onclose = syncVideo;
 
 // Start once when the offer is actually seen. A reload must not extend it.
 const countdown = select('.countdown');
-const offerKey = 'orangeKitchen.offer.site10.v1';
-const offerWindow = 10 * 60 * 60 * 1000;
+const offerKey = 'orangeKitchen.offer.site24.v1';
+const offerWindow = 24 * 60 * 60 * 1000;
 const units = [['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
 const plurals = new Intl.PluralRules('ru');
 let deadline = 0;
