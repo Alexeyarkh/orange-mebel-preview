@@ -913,9 +913,11 @@ footer .primary:hover { color: var(--ink); }
 #street .close { background:white; color:black; border-radius:50%; }
 .entrance { width:100%; }
 .directions iframe { width: 100%; border: 0; height:100%; min-height:245px; border-radius: 18px; background: #eee6db; }
+.directions h2 { font-size: min(2vw, 24px); }
 .directions p { line-height: 1.85; }
 .directions a { display: flex; width: fit-content; margin-top: 22px; font-size: 13px; border-radius: 10px; }
 @media (max-width: 899px) {
+  .directions h2 { font-size: 24px; }
   .social { justify-content: flex-start; }
   .social h2 { text-align: left; }
   .directions { grid-template-columns: 1fr; gap: 28px; }
