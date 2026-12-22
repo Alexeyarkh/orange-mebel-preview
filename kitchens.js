@@ -887,7 +887,7 @@ contact.onsubmit = event => {
     phone.reportValidity();
     return;
   }
-  giftShown = true;
+  rememberGift();
   contact.hidden = previous.hidden = true;
   select('#question').textContent = 'Демонстрационная заявка заполнена';
   select('.step').textContent = answers.join(' · ');
@@ -897,8 +897,8 @@ quiz.onclose = syncVideo;
 
 // Start once when the offer is actually seen. A reload must not extend it.
 const countdown = select('.countdown');
-const offerKey = 'orangeKitchen.offer.site24.v1';
-const offerWindow = 24 * 60 * 60 * 1000;
+const offerKey = 'orangeKitchen.offer.site10.v1';
+const offerWindow = 10 * 60 * 60 * 1000;
 const units = [['час', 'часа', 'часов'], ['минута', 'минуты', 'минут'], ['секунда', 'секунды', 'секунд']];
 const plurals = new Intl.PluralRules('ru');
 let deadline = 0;
@@ -1042,7 +1042,7 @@ form.onsubmit = event => {
     tel.reportValidity();
     return;
   }
-  giftShown = true;
+  rememberGift();
   form.hidden = true;
   select('#offer-clock').hidden = true;
   select('#lead-title').textContent = 'Форма заполнена';
@@ -1123,17 +1123,22 @@ welcome.onclose = () => {
   syncVideo();
 };
 
-function showGift() {
-  if (giftShown || !promoAllowed() || performance.now() < 8000) return;
+function rememberGift() {
   giftShown = true;
   try { sessionStorage.setItem('orange.giftShown', '1'); } catch {}
+}
+function showGift() {
+  if (giftShown || !promoAllowed() || performance.now() < 5000) return;
+  rememberGift();
   parting.showModal();
   syncVideo();
 }
 select('#parting-close').onclick = () => parting.close();
 parting.onclose = syncVideo;
-document.documentElement.addEventListener('mouseleave', event => {
-  if (event.clientY <= 0 && matchMedia('(hover:hover) and (pointer:fine)').matches) showGift();
+// Detect a pointer leaving for the browser toolbar without blocking navigation.
+document.addEventListener('mouseout', event => {
+  if (!event.relatedTarget && event.clientY <= 4 && event.clientX > 0 &&
+      event.clientX < innerWidth && matchMedia('(any-pointer:fine)').matches) showGift();
 });
 window.addEventListener('scroll', () => {
   highestScroll = Math.max(highestScroll, scrollY);
@@ -1141,7 +1146,7 @@ window.addEventListener('scroll', () => {
     scrolled = true;
     updateWelcome();
   }
-  if (highestScroll > innerHeight * 2 && scrollY < 60 && matchMedia('(pointer:coarse)').matches) {
+  if (highestScroll > innerHeight && scrollY < innerHeight * 0.25 && matchMedia('(pointer:coarse)').matches) {
     highestScroll = 0;
     showGift();
   }
